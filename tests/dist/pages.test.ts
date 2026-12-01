@@ -36,6 +36,14 @@ describe('store pages', () => {
   });
 });
 
+describe('call chooser on store pages', () => {
+  it('opens toward the left so it never runs off a phone screen', () => {
+    for (const slug of ['fairfax', 'centreville', 'ellicott-city']) {
+      expect(loadPage(`/stores/${slug}/`).querySelector('main details.call')!.classList.contains('align-end')).toBe(true);
+    }
+  });
+});
+
 describe('products page', () => {
   const p = loadPage('/products/');
   it('says to call ahead', () => {

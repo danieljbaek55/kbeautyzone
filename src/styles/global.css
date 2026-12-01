@@ -1,4 +1,5 @@
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -13,7 +14,7 @@ a { color: inherit; }
 h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; margin: 0; line-height: 1.05; }
 .serif { font-family: var(--font-display); }
 .kr { font-family: var(--font-kr); color: var(--gold); letter-spacing: .3em; }
-.label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); font-weight: 600; }
 .textlink { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
 .btn { display: inline-block; background: var(--ink); color: var(--ivory); padding: 13px 22px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; border: 0; font: inherit; font-size: 11px; cursor: pointer; }
 .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--ink); }

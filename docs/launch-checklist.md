@@ -31,8 +31,9 @@ Do 3 and 4 back-to-back to keep any gap short (expect minutes to a few hours of 
 - [ ] Back in GitHub, click **Verify** on the domain.
 
 ## 4. Point the site at the domain
+- [ ] Repo → Settings → Secrets and variables → Actions → Variables: set `BASE_PATH` to `/` **first**.
 - [ ] Repo → Settings → Pages → Custom domain: `www.kbeautyzone.com` → Save (GitHub adds the apex → www redirect).
-- [ ] Repo → Settings → Secrets and variables → Actions → Variables: set `BASE_PATH` to `/` → re-run the deploy workflow.
+- [ ] Actions → Deploy to GitHub Pages → **Run workflow** right away. Until that run finishes, www serves the preview build and its styles/images 404 — that's expected for a few minutes.
 - [ ] When the certificate is ready, tick **Enforce HTTPS**.
 - [ ] Check https://www.kbeautyzone.com and https://kbeautyzone.com (should redirect to www).
 
@@ -42,4 +43,6 @@ Do 3 and 4 back-to-back to keep any gap short (expect minutes to a few hours of 
 
 ## 6. After launch
 - [ ] Google Business Profile for each H Mart counter → website = `https://www.kbeautyzone.com/stores/<fairfax|centreville|ellicott-city|frederick>/`.
-- [ ] Confirm with Dad: Centreville location inside H Mart, sub-brand lists, new hours at all four stores, OK to use brand product photos.
+- [ ] Confirm with Dad: Centreville location inside H Mart, sub-brand lists, new hours at all four stores, OK to use brand product photos, and that Shiseido is a counter (not an authorized-dealer claim).
+- [ ] Curation pass with Dad: add anything not carried to `src/data/products.exclude.json`, mark staff picks `featured`.
+- [ ] **Nature Collection has no products yet** (Whoo, OHUI, Sooryehan, Beyond, The Face Shop), and neither do Clé de Peau, IOPE, Hanyul or Charmzone — their sites can't be read automatically. Add product page URLs to `scripts/products/sources.json` or entries to `products.manual.json`. Until then Frederick's products view shows only K-Beauty Zone Collection brands.

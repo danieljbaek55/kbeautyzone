@@ -36,7 +36,9 @@ npm run products:sync -- --brand cosrx # one brand only
 - Sources are in `scripts/products/sources.json`: brands with a Shopify store use their bestseller list; others list product page URLs by hand (empty lists are skipped).
 - **Store doesn't carry something?** Add its `id` (e.g. `"cosrx--advanced-snail-96-mucin-power-essence"`) to `src/data/products.exclude.json`. Re-syncing never adds it back.
 - **Add a product by hand** (or fix a name): put a full product entry in `src/data/products.manual.json` and its photo under `src/assets/products/<brand>/`. Manual entries always win.
-- If a brand's site is down, the sync keeps that brand's existing products.
+- If a brand's site is down (or returns nothing), the sync keeps that brand's existing products. Products you featured, noted or pinned to stores are kept even if they drop off the brand's bestseller list.
+- The sync deletes photos in `src/assets/products/` that no product uses — add a manual product to `products.manual.json` *before* running a full sync, or its photo will be removed.
+- If a local build ever fails with `ENOENT` on an image after a sync, clear Astro's cache: `rm -rf node_modules/.astro` and build again.
 - Filtering/category keyword lists live at the top of `scripts/products/transforms.ts`.
 
 ## Development

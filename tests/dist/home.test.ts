@@ -13,6 +13,20 @@ describe('home hero', () => {
     expect(text(hero.querySelector('h1'))).toBe('Korean beauty, in person.');
     expect(hero.querySelector(`a[href="${BASE}stores/"]`)).not.toBeNull();
   });
+  it('only claims what is true: authorized for Aritaum and Nature Collection, no Clé de Peau over Fairfax photos', () => {
+    const hero = text(main.querySelector('.hero'));
+    expect(hero).toContain('Authorized Aritaum and Nature Collection counters');
+    expect(hero).not.toMatch(/Shiseido counters/);
+    expect(text(main.querySelector('.hero .cap'))).not.toContain('Clé de Peau');
+    expect(home.querySelector('meta[name="description"]')!.getAttribute('content')).not.toMatch(/Nature Collection,? (and|&) Shiseido/);
+  });
+  it('hidden elements stay hidden even when a component sets display', () => {
+    const { readdirSync, readFileSync } = require('node:fs');
+    const { join } = require('node:path');
+    const dir = join(__dirname, '../../dist/_astro');
+    const allCss = readdirSync(dir).filter((f: string) => f.endsWith('.css')).map((f: string) => readFileSync(join(dir, f), 'utf8')).join('');
+    expect(allCss).toMatch(/\[hidden\]\s*{\s*display:\s*none\s*!important/);
+  });
   it('uses the real Fairfax counter photo', () => {
     expect(main.querySelector('.hero img')!.getAttribute('src')).toMatch(/fairfax-aritaum-counter/);
   });
