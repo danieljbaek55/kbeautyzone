@@ -1,38 +1,60 @@
 ---
 import Wordmark from './Wordmark.astro';
-import CallButton from './CallButton.astro';
-import { stores, contactEmail } from '../lib/data';
+import { stores, contactEmail, products } from '../lib/data';
 import { hoursSummary } from '../lib/hours';
 import { url } from '../lib/url';
+
+const allSame = stores.every((s) => hoursSummary(s) === hoursSummary(stores[0]));
+const hours = allSame ? hoursSummary(stores[0]).replace(/^Daily/, 'Open daily') : 'Hours vary by store';
+const links = [
+  { href: '/stores/', label: 'Stores' },
+  ...(products.length ? [{ href: '/products/', label: 'Products' }] : []),
+  { href: '/brands/', label: 'Brands' },
+  { href: '/about/', label: 'Our Story' },
+];
 ---
 <footer class="site-footer">
-  <div class="wrap inner">
+  <div class="wrap top">
     <div class="brand">
       <Wordmark size="sm" />
-      <p>Family-owned Korean beauty counters inside H Mart, serving Virginia and Maryland.</p>
-      <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+      <p>Family-owned Korean beauty, inside H Mart.</p>
     </div>
-    <ul class="stores">
-      {stores.map((s) => (
-        <li data-store={s.slug}>
-          <a class="city serif" href={url(`/stores/${s.slug}/`)}>{s.city}, {s.state}</a>
-          <span>{s.address.street}, {s.address.city}, {s.address.state} {s.address.zip}</span>
-          <span>{hoursSummary(s)}</span>
-          <span class="acts"><a class="textlink" href={s.mapsUrl} target="_blank" rel="noopener">Directions</a><CallButton store={s} /></span>
-        </li>
-      ))}
-    </ul>
+    <nav aria-label="Footer">
+      {links.map((l) => <a href={url(l.href)}>{l.label}</a>)}
+    </nav>
   </div>
-  <div class="wrap legal">© {new Date().getFullYear()} K-Beauty Zone · No online orders — visit us in store.</div>
+  <div class="wrap visit">
+    <span class="label">Visit</span>
+    <ul>
+      {stores.map((s) => <li><a href={url(`/stores/${s.slug}/`)}>{s.city}, {s.state}</a></li>)}
+    </ul>
+    <span class="hours">{hours}</span>
+  </div>
+  <div class="wrap legal">
+    <span>© {new Date().getFullYear()} K-Beauty Zone · No online orders — visit us in store.</span>
+    <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+  </div>
 </footer>
 <style>
-  .site-footer { border-top: 1px solid var(--rule); margin-top: 40px; font-size: 13px; color: var(--muted); }
-  .inner { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; padding: 32px var(--pad); }
-  .brand p { margin: 12px 0 0; max-width: 300px; }
-  .stores { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 28px; }
-  .stores li { display: flex; flex-direction: column; gap: 2px; }
-  .city { font-size: 20px; color: var(--ink); text-decoration: none; }
-  .acts { display: flex; gap: 16px; margin-top: 6px; color: var(--ink); }
-  .legal { padding: 14px var(--pad) 28px; font-size: 11px; letter-spacing: .06em; border-top: 1px solid var(--rule); }
-  @media (max-width: 760px) { .inner { grid-template-columns: 1fr; } .stores { grid-template-columns: 1fr; } }
+  .site-footer { border-top: 1px solid var(--rule); margin-top: 48px; font-size: 13px; color: var(--muted); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px var(--pad) 18px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+  .brand p { margin: 0; }
+  nav { display: flex; gap: 24px; }
+  nav a { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+  nav a:hover { color: var(--ink); }
+  .visit { display: flex; align-items: baseline; gap: 10px 22px; flex-wrap: wrap; padding: 0 var(--pad) 22px; }
+  .visit ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 0; margin: 0; padding: 0; }
+  .visit li + li::before { content: '·'; margin: 0 10px; color: var(--rule); }
+  .visit a { font-family: var(--font-display); font-size: 17px; color: var(--ink); text-decoration: none; }
+  .visit a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .hours { margin-left: auto; font-size: 12px; }
+  .legal { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px var(--pad) 28px; font-size: 11px; letter-spacing: .04em; border-top: 1px solid var(--rule); }
+  .legal a { color: var(--muted); }
+  @media (max-width: 760px) {
+    .hours { margin-left: 0; width: 100%; }
+    .visit ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; width: 100%; }
+    .visit li + li::before { content: none; }
+    nav { gap: 18px; flex-wrap: wrap; }
+  }
 </style>
