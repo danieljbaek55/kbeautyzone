@@ -38,6 +38,9 @@ describe('store pages', () => {
     expect(s.querySelectorAll('[data-store-list] > [data-store]').length).toBe(4);
     expect(s.querySelector('[data-use-location]')).not.toBeNull();
   });
+  it('stores index: on phones Use my location sits on its own line, flush with the text', () => {
+    expect(pageCss('stores')).toMatch(/@media\s*\(max-width:\s*760px\)\{\.locate\[data-astro-cid-[a-z0-9]+\]\{display:block;margin:var\(--sp-1\) 0 0\}/);
+  });
 });
 
 describe('call chooser on store pages', () => {

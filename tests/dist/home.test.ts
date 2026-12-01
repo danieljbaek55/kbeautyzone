@@ -31,6 +31,9 @@ describe('home hero', () => {
   it('hero location button scrolls to the store list', () => {
     expect(main.querySelector('.hero [data-use-location]')!.hasAttribute('data-scroll')).toBe(true);
   });
+  it('hero location button is plain text, no emoji', () => {
+    expect(text(main.querySelector('.hero [data-use-location]'))).toBe('Use my location');
+  });
   it('uses the real Fairfax counter photo', () => {
     expect(main.querySelector('.hero img')!.getAttribute('src')).toMatch(/fairfax-aritaum-counter/);
   });
