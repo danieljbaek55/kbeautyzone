@@ -151,3 +151,23 @@ describe('page header', () => {
     expect(pageCss('products')).toContain(`.inner[data-astro-cid-${cid}]>[data-astro-cid-${cid}]:first-child{margin-top:0}`);
   });
 });
+
+describe('search engines', () => {
+  it('home carries the business-wide data with name variants', () => {
+    const h = loadPage('/');
+    const lds = h.querySelectorAll('script[type="application/ld+json"]').map((s) => JSON.parse(s.textContent));
+    const org = lds.find((d) => d['@type'] === 'Organization');
+    expect(org?.alternateName).toContain('KBeauty Zone');
+    const site = lds.find((d) => d['@type'] === 'WebSite');
+    expect(site).toMatchObject({ name: 'K-Beauty Zone', url: 'https://www.kbeautyzone.com/' });
+  });
+  it('an empty Edit page is hidden from search and left out of the sitemap', () => {
+    const { readFileSync } = require('node:fs');
+    const { join } = require('node:path');
+    const sitemap = readFileSync(join(__dirname, '../../dist/sitemap-0.xml'), 'utf8');
+    const edit = loadPage('/edit/');
+    const empty = featuredProducts.length === 0;
+    expect(sitemap.includes('/edit/')).toBe(!empty);
+    expect(edit.querySelector('meta[name="robots"][content="noindex"]') !== null).toBe(empty);
+  });
+});

@@ -6,7 +6,7 @@ import { featuredProducts, brands, stores } from '../lib/data';
 import { storesForProduct } from '../lib/catalog';
 import { url } from '../lib/url';
 ---
-<Base title="The Edit · K-Beauty Zone" description="Staff picks from the K-Beauty Zone counters inside H Mart.">
+<Base title="The Edit · K-Beauty Zone" description="Staff picks from the K-Beauty Zone counters inside H Mart." noindex={featuredProducts.length === 0}>
   <main>
     <PageHead title="The Edit" kr="추천" label="Staff picks">
       <p class="sub">What we reach for and recommend. Selection varies by store, so call ahead to check.</p>

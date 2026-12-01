@@ -6,9 +6,12 @@ import BrandRow from '../components/BrandRow.astro';
 import ShelfRow from '../components/ShelfRow.astro';
 import SocialRow from '../components/SocialRow.astro';
 import { url } from '../lib/url';
+import { orgJsonLd, websiteJsonLd } from '../lib/jsonld';
 ---
 <Base title="K-Beauty Zone · Korean beauty inside H Mart in Virginia & Maryland"
       description="Authorized Aritaum and Nature Collection counters, plus Shiseido, inside four H Mart stores: Fairfax, Centreville, Ellicott City and Frederick. Open daily 10 AM – 7:30 PM.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(orgJsonLd())} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(websiteJsonLd())} />
   <main>
     <Hero />
     <StoreStrip />
