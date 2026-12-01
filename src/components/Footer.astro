@@ -1,0 +1,38 @@
+---
+import Wordmark from './Wordmark.astro';
+import CallButton from './CallButton.astro';
+import { stores, contactEmail } from '../lib/data';
+import { hoursSummary } from '../lib/hours';
+import { url } from '../lib/url';
+---
+<footer class="site-footer">
+  <div class="wrap inner">
+    <div class="brand">
+      <Wordmark size="sm" />
+      <p>Family-owned Korean beauty counters inside H Mart, serving Virginia and Maryland.</p>
+      <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+    </div>
+    <ul class="stores">
+      {stores.map((s) => (
+        <li data-store={s.slug}>
+          <a class="city serif" href={url(`/stores/${s.slug}/`)}>{s.city}, {s.state}</a>
+          <span>{s.address.street}, {s.address.city}, {s.address.state} {s.address.zip}</span>
+          <span>{hoursSummary(s)}</span>
+          <span class="acts"><a class="textlink" href={s.mapsUrl} target="_blank" rel="noopener">Directions</a><CallButton store={s} /></span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="wrap legal">© {new Date().getFullYear()} K-Beauty Zone · No online orders — visit us in store.</div>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--rule); margin-top: 40px; font-size: 13px; color: var(--muted); }
+  .inner { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; padding: 32px var(--pad); }
+  .brand p { margin: 12px 0 0; max-width: 300px; }
+  .stores { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 28px; }
+  .stores li { display: flex; flex-direction: column; gap: 2px; }
+  .city { font-size: 20px; color: var(--ink); text-decoration: none; }
+  .acts { display: flex; gap: 16px; margin-top: 6px; color: var(--ink); }
+  .legal { padding: 14px var(--pad) 28px; font-size: 11px; letter-spacing: .06em; border-top: 1px solid var(--rule); }
+  @media (max-width: 760px) { .inner { grid-template-columns: 1fr; } .stores { grid-template-columns: 1fr; } }
+</style>

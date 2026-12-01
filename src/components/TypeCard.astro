@@ -1,0 +1,16 @@
+---
+import type { Store } from '../lib/catalog';
+interface Props { store: Store }
+const { store } = Astro.props;
+---
+<div class="typecard" role="img" aria-label={`K-Beauty Zone ${store.city}, inside H Mart`}>
+  <span class="label">Inside H Mart</span>
+  <span class="city">{store.city}</span>
+  <span class="note">{store.locationNote ? `By the ${store.locationNote.replace(/^near the /, '')}` : `${store.state}`}</span>
+</div>
+<style>
+  .typecard { width: 100%; height: 100%; min-height: 160px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px;
+              background: linear-gradient(160deg, #efe5d4, #e3d4bb); color: var(--ink); text-align: center; padding: 24px; }
+  .city { font-family: var(--font-display); font-size: clamp(30px, 4vw, 44px); line-height: 1; }
+  .note { font-size: 12px; color: var(--muted); }
+</style>

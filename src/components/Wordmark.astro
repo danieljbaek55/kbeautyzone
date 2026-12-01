@@ -1,0 +1,16 @@
+---
+import { url } from '../lib/url';
+interface Props { size?: 'md' | 'sm' }
+const { size = 'md' } = Astro.props;
+---
+<a class:list={['wordmark', size]} href={url('/')} aria-label="K-Beauty Zone home">
+  <span class="name">K·BEAUTY ZONE</span>
+  <span class="ko" lang="ko">케이뷰티존</span>
+</a>
+<style>
+  .wordmark { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+  .name { font-family: var(--font-display); font-weight: 500; letter-spacing: .1em; font-size: 22px; white-space: nowrap; }
+  .ko { font-family: var(--font-kr); font-size: 10px; letter-spacing: .35em; color: var(--gold); }
+  .sm .name { font-size: 18px; }
+  @media (max-width: 520px) { .ko { display: none; } .name { font-size: 18px; } }
+</style>

@@ -1,0 +1,34 @@
+---
+import type { Store } from '../lib/catalog';
+import { telHref } from '../lib/phone';
+interface Props { store: Store; variant?: 'link' | 'button' }
+const { store, variant = 'link' } = Astro.props;
+const [only] = store.counters;
+const cls = variant === 'button' ? 'btn btn-outline' : 'textlink';
+---
+{store.counters.length === 1 ? (
+  <a class={cls} href={telHref(only.phone)} aria-label={`Call ${only.name} at K-Beauty Zone ${store.city}, ${only.phone}`}>Call</a>
+) : (
+  <details class="call">
+    <summary class={cls}>Call</summary>
+    <ul>
+      {store.counters.map((c) => (
+        <li><a href={telHref(c.phone)}><span>{c.name}</span> <span class="num">{c.phone}</span></a></li>
+      ))}
+    </ul>
+  </details>
+)}
+<script>
+  import { initCallChoosers } from '../scripts/call-chooser';
+  initCallChoosers(document);
+</script>
+<style>
+  details.call { position: relative; display: inline-block; }
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  ul { list-style: none; margin: 0; padding: 8px 0; position: absolute; z-index: 20; min-width: 240px; top: calc(100% + 8px); left: 0;
+       background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 10px 30px rgb(43 38 32 / .12); }
+  li a { display: flex; justify-content: space-between; gap: 16px; padding: 10px 14px; text-decoration: none; font-size: 13px; }
+  li a:hover { background: var(--ivory); }
+  .num { color: var(--muted); font-variant-numeric: tabular-nums; }
+</style>
