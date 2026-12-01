@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { brands, groups, stores, products } from '../lib/data';
+import { brandsByGroup, storesForGroup } from '../lib/catalog';
+import { url } from '../lib/url';
+const byGroup = brandsByGroup(brands);
+const hasProducts = new Set(products.map((p) => p.brand));
+const where = (ids: string[]) => (ids.length === stores.length ? 'All stores' : ids.join(' · '));
+---
+<Base title="Brands · K-Beauty Zone" description="Authorized Aritaum and Nature Collection counters, Shiseido, Clé de Peau Beauté and the K-Beauty Zone Collection of indie Korean skincare.">
+  <main>
+    <PageHead title="Brands" kr="브랜드" label="Authorized counters & our collection" />
+    <div class="wrap body">
+      {groups.map((g) => (
+        <section>
+          <h2>{g.name}</h2>
+          <p class="where">{where(storesForGroup(stores, g.id).map((s) => s.city))}</p>
+          <ul>
+            {(byGroup.get(g.id) ?? []).map((b) => (
+              <li>{hasProducts.has(b.id) ? <a href={url(`/products/?brand=${b.id}`)}>{b.name}</a> : <span>{b.name}</span>}</li>
+            ))}
+            {g.id === 'kbz-collection' && <li class="more">and more in store</li>}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </main>
+</Base>
+<style>
+  .body { padding: 8px var(--pad) 40px; }
+  section { display: grid; grid-template-columns: 1fr 2fr; gap: 8px 32px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+  h2 { font-size: 30px; }
+  .where { grid-column: 1; margin: 0; color: var(--muted); font-size: 12px; }
+  ul { grid-column: 2; grid-row: 1 / span 2; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; font-family: var(--font-display); font-size: 22px; }
+  ul a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+  ul a:hover { border-color: var(--ink); }
+  .more { color: var(--muted); font-style: italic; }
+  @media (max-width: 760px) { section { grid-template-columns: 1fr; } ul { grid-column: 1; grid-row: auto; } }
+</style>

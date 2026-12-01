@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base title="Page not found · K-Beauty Zone" description="This page doesn't exist.">
+  <main class="wrap nf">
+    <p class="kr" lang="ko">길을 잃으셨나요?</p>
+    <h1>We couldn't find that page.</h1>
+    <p><a class="btn" href={url('/stores/')}>Find a store →</a></p>
+  </main>
+</Base>
+<style>
+  .nf { padding: 80px var(--pad); }
+  h1 { font-size: clamp(36px, 5vw, 56px); margin: 10px 0 24px; }
+</style>

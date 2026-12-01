@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products, brands, groups, stores } from '../lib/data';
+import { storesForProduct } from '../lib/catalog';
+import { CATEGORIES, CATEGORY_LABELS } from '../lib/schemas';
+const cats = CATEGORIES.filter((c) => products.some((p) => p.category === c));
+const brandIds = new Set(products.map((p) => p.brand));
+---
+<Base title="Products · K-Beauty Zone" description="Browse the Korean skincare and makeup we carry — Sulwhasoo, Laneige, Shiseido, COSRX, Beauty of Joseon and more. Visit us inside H Mart.">
+  <main>
+    <PageHead title="Products" kr="제품" label="What you'll find in store">
+      <p class="sub">Selection varies by store — call ahead to check. No online orders; prices in store.</p>
+    </PageHead>
+    <div class="wrap body">
+      <form class="filters" data-filters>
+        <label>Category
+          <select name="category"><option value="">All categories</option>{cats.map((c) => <option value={c}>{CATEGORY_LABELS[c]}</option>)}</select>
+        </label>
+        <label>Brand
+          <select name="brand">
+            <option value="">All brands</option>
+            {groups.map((g) => {
+              const bs = brands.filter((b) => b.group === g.id && brandIds.has(b.id));
+              return bs.length ? <optgroup label={g.name}>{bs.map((b) => <option value={b.id}>{b.name}</option>)}</optgroup> : null;
+            })}
+          </select>
+        </label>
+        <span class="count" data-count>{products.length} products</span>
+      </form>
+      <div class="grid" data-products>
+        {products.map((p) => <ProductCard product={p} stores={storesForProduct(p, brands, stores)} allStores={stores.length} />)}
+      </div>
+      <p class="empty" data-empty hidden={products.length > 0}>{products.length ? 'Nothing here yet — ask us in store.' : 'Our product showcase is coming soon — visit us in store.'}</p>
+    </div>
+  </main>
+</Base>
+<script>
+  import { initProductFilter } from '../scripts/product-filter';
+  initProductFilter(document);
+</script>
+<style>
+  .body { padding: 24px var(--pad) 40px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; margin-bottom: 24px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  select { font: inherit; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); padding: 9px 12px; min-width: 200px; border-radius: 0; }
+  .count { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 18px; }
+  .grid > :global([hidden]) { display: none; }
+  .empty { color: var(--muted); font-family: var(--font-display); font-size: 22px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 620px) { .grid { grid-template-columns: repeat(2, 1fr); } select { min-width: 0; width: 100%; } label { flex: 1; } .count { margin-left: 0; } }
+</style>

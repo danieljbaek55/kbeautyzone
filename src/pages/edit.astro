@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { featuredProducts, brands, stores } from '../lib/data';
+import { storesForProduct } from '../lib/catalog';
+import { url } from '../lib/url';
+---
+<Base title="The Edit · K-Beauty Zone" description="Staff picks from the K-Beauty Zone counters inside H Mart.">
+  <main>
+    <PageHead title="The Edit" kr="추천" label="Staff picks">
+      <p class="sub">What we reach for and recommend. Selection varies by store — call ahead to check.</p>
+    </PageHead>
+    <div class="wrap body">
+      {featuredProducts.length ? (
+        <div class="grid">{featuredProducts.map((p) => <ProductCard product={p} stores={storesForProduct(p, brands, stores)} allStores={stores.length} />)}</div>
+      ) : (
+        <p class="empty">Staff picks are coming soon. <a class="textlink" href={url('/products/')}>Browse products</a></p>
+      )}
+    </div>
+  </main>
+</Base>
+<style>
+  .body { padding: 28px var(--pad) 40px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 18px; }
+  .empty { font-family: var(--font-display); font-size: 22px; color: var(--muted); }
+  @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+</style>

@@ -1,0 +1,17 @@
+---
+interface Props { title: string; kr?: string; label?: string }
+const { title, kr, label } = Astro.props;
+---
+<div class="page-head rule-b">
+  <div class="wrap inner">
+    {label && <p class="label">{label}</p>}
+    <h1>{title}{kr && <span class="kr" lang="ko">{kr}</span>}</h1>
+    <slot />
+  </div>
+</div>
+<style>
+  .inner { padding: 36px var(--pad) 28px; }
+  h1 { font-size: clamp(38px, 5vw, 56px); margin-top: 6px; }
+  .kr { font-size: 12px; margin-left: 14px; vertical-align: middle; }
+  .inner :global(p.sub) { color: var(--muted); max-width: 620px; margin: 12px 0 0; }
+</style>
