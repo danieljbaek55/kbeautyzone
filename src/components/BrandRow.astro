@@ -1,0 +1,12 @@
+---
+import { url } from '../lib/url';
+const names = ['Aritaum', 'Sulwhasoo', 'The History of Whoo', 'Laneige', 'Shiseido', 'Clé de Peau Beauté', 'Beauty of Joseon', 'COSRX'];
+---
+<a class="brand-row rule-b" href={url('/brands/')} aria-label="See all brands">
+  <span class="wrap names">{names.map((n) => <span>{n}</span>)}</span>
+</a>
+<style>
+  .brand-row { display: block; text-decoration: none; color: var(--muted); }
+  .names { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 8px 28px; padding: 18px var(--pad); font-family: var(--font-display); font-size: 18px; letter-spacing: .04em; }
+  .brand-row:hover { color: var(--ink); }
+</style>

@@ -1,6 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import StoreStrip from '../components/StoreStrip.astro';
+import BrandRow from '../components/BrandRow.astro';
+import EditRow from '../components/EditRow.astro';
+import { url } from '../lib/url';
 ---
-<Base title="K-Beauty Zone · Korean beauty inside H Mart" description="Authorized Aritaum and Nature Collection counters inside four H Mart stores in Virginia and Maryland.">
-  <main><h1>K-Beauty Zone</h1></main>
+<Base title="K-Beauty Zone · Korean beauty inside H Mart in Virginia & Maryland"
+      description="Authorized Aritaum, Nature Collection and Shiseido counters inside four H Mart stores: Fairfax, Centreville, Ellicott City and Frederick. Open daily 10 AM – 7:30 PM.">
+  <main>
+    <Hero />
+    <StoreStrip />
+    <BrandRow />
+    <EditRow />
+    <section class="story wrap">
+      <p class="label">Our story</p>
+      <p class="lede serif">A family-owned beauty retailer serving Virginia and Maryland. As authorized dealers of trusted Korean brands like Aritaum and Nature Collection, we offer authentic products you can shop with confidence — right inside H Mart.</p>
+      <a class="textlink" href={url('/about/')}>Our story →</a>
+    </section>
+  </main>
 </Base>
+<style>
+  .story { padding: 40px var(--pad) 8px; max-width: 820px; }
+  .lede { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.25; margin: 10px 0 18px; }
+</style>

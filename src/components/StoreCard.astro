@@ -1,0 +1,45 @@
+---
+import type { Store } from '../lib/catalog';
+import { hoursSummary } from '../lib/hours';
+import { url } from '../lib/url';
+import CallButton from './CallButton.astro';
+interface Props { store: Store; layout?: 'strip' | 'row' | 'full'; tag?: string }
+const { store, layout = 'strip', tag = 'li' } = Astro.props;
+const Tag = tag as 'li';
+const where = store.locationNote ? `Inside H Mart, ${store.locationNote.replace(/^near/, 'by')}` : 'Inside H Mart';
+const state = store.state === 'VA' ? 'Virginia' : 'Maryland';
+---
+<Tag class:list={['store-card', layout]} data-store={store.slug} data-lat={store.geo.lat} data-lng={store.geo.lng}
+     data-hours={JSON.stringify({ hours: store.hours, overrides: store.overrides })}>
+  <div class="top"><span class="label">{state}</span><span class="miles" data-miles></span></div>
+  <h3><a href={url(`/stores/${store.slug}/`)}>{store.city}</a></h3>
+  <p class="where">{where}<br />{store.address.street}</p>
+  <p class="status" data-status>{hoursSummary(store)}</p>
+  <div class="acts">
+    <a class="textlink directions" href={store.mapsUrl} target="_blank" rel="noopener">Directions</a>
+    <CallButton store={store} />
+  </div>
+</Tag>
+<style>
+  .store-card { padding: 22px 22px 20px; display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .miles { font-size: 11px; color: var(--muted); }
+  h3 { font-size: 30px; margin: 6px 0 8px; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { color: var(--accent); }
+  .where { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .status { margin: 10px 0 0; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  [data-open='true'] .status { color: var(--open); }
+  [data-open='true'] .status::before, [data-open='false'] .status::before { content: '● '; }
+  .acts { margin-top: auto; padding-top: 14px; display: flex; gap: 18px; align-items: center; }
+  .row { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 18px var(--pad); }
+  .row .acts { grid-column: 2; grid-row: 1 / span 4; flex-direction: column; align-items: stretch; padding: 0; justify-content: center; }
+  @media (max-width: 760px) {
+    .strip { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; padding: 16px var(--pad); }
+    .strip .acts { grid-column: 2; grid-row: 1 / span 4; flex-direction: column; align-items: stretch; padding: 0; justify-content: center; gap: 8px; }
+    .strip h3 { font-size: 26px; margin: 2px 0 4px; }
+    .acts :global(.textlink), .acts :global(summary.textlink) { display: block; text-align: center; border: 1px solid var(--ink); padding: 9px 12px; }
+    .acts :global(.directions) { background: var(--ink); color: var(--ivory); }
+    .acts :global(details.call ul) { right: 0; left: auto; }
+  }
+</style>
