@@ -118,3 +118,33 @@ describe('site-wide guardrails', () => {
     });
   }
 });
+
+/** Every style the built page ships: inlined <style> blocks plus linked CSS files. */
+function pageCss(path: string): string {
+  const { readdirSync, readFileSync } = require('node:fs');
+  const { join } = require('node:path');
+  const dist = join(__dirname, '../../dist');
+  const html = readFileSync(join(dist, path, 'index.html'), 'utf8');
+  const inline = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('');
+  const files = readdirSync(join(dist, '_astro')).filter((f: string) => f.endsWith('.css')).map((f: string) => readFileSync(join(dist, '_astro', f), 'utf8')).join('');
+  return inline + files;
+}
+
+describe('product filter dropdowns', () => {
+  it('draw their own chevron with room on the right (native arrow sits against the edge)', () => {
+    const rule = pageCss('products').match(/select\[data-astro-cid-[^\]]+\]\{font:[^}]*\}/)?.[0] ?? '';
+    expect(rule).toMatch(/appearance:none/);
+    expect(rule).toMatch(/no-repeat right 14px center/);
+    expect(rule).toMatch(/padding:9px 40px 9px 12px/);
+  });
+});
+
+describe('page header', () => {
+  it('has the same space above and below', () => {
+    const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../dist/products/index.html'), 'utf8');
+    const cid = html.match(/class="wrap inner" data-astro-cid-([a-z0-9]+)/)?.[1];
+    const rule = pageCss('products').match(new RegExp(`\\.inner\\[data-astro-cid-${cid}\\]\\{padding:([^;}]*)`))?.[1];
+    expect(rule).toBe('var(--sp-5) var(--pad)');
+    expect(pageCss('products')).toContain(`.inner[data-astro-cid-${cid}]>[data-astro-cid-${cid}]:first-child{margin-top:0}`);
+  });
+});
