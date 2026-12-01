@@ -1,0 +1,32 @@
+[
+  { "brand": "laneige", "kind": "shopify", "base": "https://us.laneige.com", "collection": "best-sellers", "mode": "ordered" },
+  { "brand": "innisfree", "kind": "shopify", "base": "https://us.innisfree.com", "collection": "best-sellers", "mode": "ordered" },
+  { "brand": "sulwhasoo", "kind": "shopify", "base": "https://us.sulwhasoo.com", "collection": null, "mode": "per-category" },
+  { "brand": "beauty-of-joseon", "kind": "shopify", "base": "https://www.beautyofjoseon.com", "collection": "best-sellers", "mode": "ordered" },
+  { "brand": "cosrx", "kind": "shopify", "base": "https://www.cosrx.com", "collection": "best", "mode": "ordered" },
+  { "brand": "mixsoon", "kind": "shopify", "base": "https://mixsoon.us", "collection": "best", "mode": "ordered" },
+  { "brand": "mediheal", "kind": "shopify", "base": "https://www.medihealus.com", "collection": "bestsellers", "mode": "ordered" },
+  { "brand": "round-lab", "kind": "shopify", "base": "https://roundlab.com", "collection": "best-sellers", "mode": "ordered" },
+  { "brand": "biodance", "kind": "shopify", "base": "https://www.biodance.com", "collection": "best-sellers", "mode": "ordered" },
+  { "brand": "anua", "kind": "shopify", "base": "https://anua.us", "collection": null, "mode": "per-category" },
+  { "brand": "age20s", "kind": "shopify", "base": "https://www.age20s.com", "collection": null, "mode": "ordered" },
+  { "brand": "shiseido", "kind": "pages", "urls": [
+    "https://www.shiseido.com/us/en/ultimune-power-infusing-serum-9990000000232.html",
+    "https://www.shiseido.com/us/en/vital-perfection-uplifting-and-firming-advanced-day-cream-spf-30-0730852210264.html",
+    "https://www.shiseido.com/us/en/vital-perfection-intensive-sculptdefine-serum-0768614228981.html",
+    "https://www.shiseido.com/us/en/future-solution-lx-total-regenerating-cream-0729238212640.html",
+    "https://www.shiseido.com/us/en/future-solution-lx-extra-rich-cleansing-foam-0730852139183.html",
+    "https://www.shiseido.com/us/en/benefiance-wrinkle-smoothing-eye-cream-0768614208570.html",
+    "https://www.shiseido.com/us/en/eudermine-activating-essence-0729238196476.html",
+    "https://www.shiseido.com/us/en/ultimate-sun-protector-lotion-spf-60-9990000000220.html"
+  ] },
+  { "brand": "cle-de-peau", "kind": "pages", "urls": [] },
+  { "brand": "whoo", "kind": "pages", "urls": [] },
+  { "brand": "ohui", "kind": "pages", "urls": [] },
+  { "brand": "sooryehan", "kind": "pages", "urls": [] },
+  { "brand": "beyond", "kind": "pages", "urls": [] },
+  { "brand": "the-face-shop", "kind": "pages", "urls": [] },
+  { "brand": "iope", "kind": "pages", "urls": [] },
+  { "brand": "hanyul", "kind": "pages", "urls": [] },
+  { "brand": "charmzone", "kind": "pages", "urls": [] }
+]
