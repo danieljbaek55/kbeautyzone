@@ -1,0 +1,404 @@
+{
+ "products": [
+  {
+   "title": "First Care Activating Serum VI 8mL",
+   "handle": "first-care-activating-serum-vi-8ml",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/2023FCAS6thGeneration_8ml_270327416.jpg?v=1691526429"
+    }
+   ]
+  },
+  {
+   "title": "Essential Revitalizing Water EX 15mL",
+   "handle": "essential-revitalizing-water-ex-15ml-1",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/25ADESSENTIALWATEREX_15ML.png?v=1756699465"
+    }
+   ]
+  },
+  {
+   "title": "First Care Activating Eye Serum 4mL",
+   "handle": "first-care-activating-eye-serum-4ml",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/SULWHASOOFIRSTCAREACTIVATINGEYESERUM_4ml.png?v=1776875701"
+    }
+   ]
+  },
+  {
+   "title": "Trunk",
+   "handle": "trunk-1",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/912017015_Square_Vanity_Case_2.png?v=1794865532"
+    }
+   ]
+  },
+  {
+   "title": "The Ultimate S Set",
+   "handle": "the-ultimate-s-set",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/270327460_111248354__5_GWP.jpg?v=1723748596"
+    }
+   ]
+  },
+  {
+   "title": "The Ultimate S Enriched Cleansing Foam 15mL",
+   "handle": "the-ultimate-s-enriched-cleansing-foam-15ml-1",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/270327491_TUSEnrichedCleansingFoam-15g.jpg?v=1751377993"
+    }
+   ]
+  },
+  {
+   "title": "Pore Purifying Peel-Off Mask",
+   "handle": "pore-purifying-peel-off-mask",
+   "product_type": "Mask",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/DTC_1080px1_1ratio_1_4c96c702-6049-4c4b-bc00-4463ac18af09.jpg?v=1793479116"
+    }
+   ]
+  },
+  {
+   "title": "Concentrated Ginseng Rejuvenating Cleansing Foam 15mL",
+   "handle": "concentrated-ginseng-rejuvenating-cleansing-foam-15ml",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/SulwhasooConcentratedGinsengRejuvenatingCleansingFoam_15g_111248485_270327511.jpg?v=1769825884"
+    }
+   ]
+  },
+  {
+   "title": "Concentrated Ginseng Rejuvenating Cream Rich 5mL",
+   "handle": "concentrated-ginseng-rejuvenating-cream-rich-5ml-1",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/270327468_NEWCGRCreamRich-5ml.jpg?v=1761159242"
+    }
+   ]
+  },
+  {
+   "title": "Concentrated Ginseng Rejuvenating Emulsion 25mL",
+   "handle": "concentrated-ginseng-renewing-emulsion-25ml-1",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/270327462_NEWCGREmulsion-25ml.jpg?v=1744922764"
+    }
+   ]
+  },
+  {
+   "title": "Concentrated Ginseng Rejuvenating Water 25mL",
+   "handle": "concentrated-ginseng-renewing-water-25ml-1",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/270327461_NEWCGRWater-25ml.jpg?v=1744922770"
+    }
+   ]
+  },
+  {
+   "title": "Cozy Knit Pouch",
+   "handle": "cozy-knit-pouch",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/HQ_SWS_GWP_KnitPouch_Packshot_2026_912017007.jpg?v=1790186026"
+    }
+   ]
+  },
+  {
+   "title": "White Ginseng Exfoliating Mask",
+   "handle": "white-ginseng-exfoliating-mask",
+   "product_type": "Mask",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/WhiteGinsengRadianceMask_Packshot_DTC_1080px1_1ratio.png?v=1790172650"
+    }
+   ]
+  },
+  {
+   "title": "Jihambo",
+   "handle": "jihambo-set-pouchl",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/PouchJiHamBoGroup.jpg?v=1727756119"
+    }
+   ]
+  },
+  {
+   "title": "Cj Hendry Keychain",
+   "handle": "cj-hendry-keychain",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/20f4ae60-430a-4f35-831c-786c2cda2c76.jpg?v=1790177070"
+    }
+   ]
+  },
+  {
+   "title": "Tweed Makeup Pouch",
+   "handle": "tweed-makeup-pouch",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/HQ_SWS_GWP_TweedPouch_Packshot_2026_912017009.jpg?v=1789482759"
+    }
+   ]
+  },
+  {
+   "title": "Essential Firming Cream EX 1mL",
+   "handle": "essential-firming-cream-ex-1ml",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/25ADESSENTIALCREAMEX_1ML.png?v=1778871646"
+    }
+   ]
+  },
+  {
+   "title": "Hair Clip Set",
+   "handle": "hair-clips",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/HQ_SWS_GWP_HairPin_Packshot_2026_912017018.jpg?v=1788408328"
+    }
+   ]
+  },
+  {
+   "title": "Cult Classics Set",
+   "handle": "cult-classics-set",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/CultClassics_Box_Proudct_DTC_1080px1_1ratio.jpg?v=1787775936"
+    }
+   ]
+  },
+  {
+   "title": "Concentrated Ginseng Rejuvenating Eye Cream Set",
+   "handle": "concentrated-ginseng-rejuvenating-eye-cream-set",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/CGREyeCreamSet_Box_Proudct_DTC_1080px1_1ratio.jpg?v=1787773189"
+    }
+   ]
+  },
+  {
+   "title": "The Ultimate S Cream Heritage Set",
+   "handle": "the-ultimate-s-heritage-set-4",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/TheUltimateSCreamSet_Box_Proudct_DTC_1080px1_1ratio_615201a5-ee82-4248-b6fb-ad9250c45a3b.jpg?v=1787772372"
+    }
+   ]
+  },
+  {
+   "title": "First Care Activating Eye Serum Refill Set",
+   "handle": "first-care-activating-eye-serum-refill-set",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/FCASEyeRefillPackshot_Brand.com.png?v=1787767857"
+    }
+   ]
+  },
+  {
+   "title": "Concentrated Ginseng Rejuvenating Cream Set",
+   "handle": "concentrated-ginseng-rejuvenating-cream-set",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/CGRCreamSet_Box_Proudct_DTC_1080px1_1ratio.jpg?v=1787774197"
+    }
+   ]
+  },
+  {
+   "title": "Concentrated Ginseng Rejuvenating Cream Collagen Mask",
+   "handle": "concentrated-ginseng-rejuvenating-collagen-mask",
+   "product_type": "Mask",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/DTC_1080px1_1ratio.png?v=1787763255"
+    }
+   ]
+  },
+  {
+   "title": "First Care Activating Serum Mist",
+   "handle": "first-care-activating-serum-mist",
+   "product_type": "Water",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/01.THUMBNAIL_Brand.com_1080px1_1ratio.jpg?v=1787666651"
+    }
+   ]
+  },
+  {
+   "title": "The Ultimate S Cream Rich 5ml",
+   "handle": "the-ultimate-s-cream-rich-ml",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/TheUltimateSCreamRich-5ml.jpg?v=1785556152"
+    }
+   ]
+  },
+  {
+   "title": "Quilted Travel Pouch",
+   "handle": "quilted-travel-pouch",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/HQ_SWS_GWP_TravelPouch_Packshot_2026_912016998.jpg?v=1784649345"
+    }
+   ]
+  },
+  {
+   "title": "Comb Mirror Set",
+   "handle": "comb-mirror-set",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/912016935CombMirrorSet.jpg?v=1784649135"
+    }
+   ]
+  },
+  {
+   "title": "Mini Jewel Box",
+   "handle": "mini-jewel-box",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/06_AccesoryCase_4.jpg?v=1765292673"
+    }
+   ]
+  },
+  {
+   "title": "First Care Activating Eye Serum Refill",
+   "handle": "first-care-activating-eye-serum-refill",
+   "product_type": "Eye",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/01.FCASEYESERUMREFILLTHUMBNAIL_THUMBNAIL_1080px1_1ratio.jpg?v=1781795207"
+    }
+   ]
+  },
+  {
+   "title": "Overnight Recharging Mask 35mL",
+   "handle": "overnight-recharging-mask-35ml",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/111248516_270327531SWSOVERNIGHTRECHARGINGMASK35ML.jpg?v=1784138719"
+    }
+   ]
+  },
+  {
+   "title": "Handle Pouch",
+   "handle": "handle-pouch",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/920040183_912016686Culturalgift_BucketBag_RemoveBG_Front.jpg?v=1747316458"
+    }
+   ]
+  },
+  {
+   "title": "Lumiwise Brightening Essence Emulsion",
+   "handle": "lumiwise-brightening-emulsion",
+   "product_type": "Emulsion",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/LumiwiseEmulsion_Brand.com_1080px1_1ratio.png?v=1782876055"
+    }
+   ]
+  },
+  {
+   "title": "The Ultimate S Serum 5ml",
+   "handle": "the-ultimate-s-serum-5ml",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/270327370_TheUltimateSSerum5ml_Packshot_01tube_894a1e82-5d10-4725-9b10-1305fef2058a.jpg?v=1782134287"
+    }
+   ]
+  },
+  {
+   "title": "Signature Lamp",
+   "handle": "table-lamp",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/SignatureLamp.jpg?v=1781795470"
+    }
+   ]
+  },
+  {
+   "title": "Overnight Recharging Mask",
+   "handle": "overnight-recharging-mask",
+   "product_type": "Mask",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/01.Brand.com_1080px1_1ratio_ab9838b4-3dea-480f-9c46-5088ef36afc7.jpg?v=1777564372"
+    }
+   ]
+  },
+  {
+   "title": "Jacquard Pouch",
+   "handle": "jacquard-pouch",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/912016956TweedPouch.jpg?v=1779895323"
+    }
+   ]
+  },
+  {
+   "title": "The Ultimate S Enriched Water & Emulsion Set",
+   "handle": "the-ultimate-s-duo-set",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/270320862_THEULTIMATESWATER_EMULSIONSet_02_Brand.com_1080px1_1ratio_1.jpg?v=1742998342"
+    }
+   ]
+  },
+  {
+   "title": "Furry Pouch",
+   "handle": "furry-pouch",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/05_FurryPouch_912016933.jpg?v=1778859521"
+    }
+   ]
+  },
+  {
+   "title": "Ginseng Cream Doll Keychain",
+   "handle": "ginseng-cream-doll-keychain",
+   "product_type": "Sample",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0249/8399/4413/files/01_KeyRing912016932.jpg?v=1778859507"
+    }
+   ]
+  }
+ ]
+}

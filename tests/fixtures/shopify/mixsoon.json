@@ -1,0 +1,404 @@
+{
+ "products": [
+  {
+   "title": "🏆 TOP 1 | mixsoon Bean Cream 50ml",
+   "handle": "mixsoon-bean-cream-50ml",
+   "product_type": "Cream & Balm",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/mixsoon_best_seller_1_bean_cream.png?v=1794872279"
+    }
+   ]
+  },
+  {
+   "title": "🏆 TOP 2 | mixsoon Bean Essence 50ml",
+   "handle": "mixsoon-bean-essence-50ml",
+   "product_type": "Essence",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/mixsoon_best_seller_2_bean_essence.png?v=1794872322"
+    }
+   ]
+  },
+  {
+   "title": "🏆 TOP 3 | mixsoon PDRN Collagen Retinal 6 Capsule Serum 30ml",
+   "handle": "mixsoon-pdrn-collagen-retinal-6-capsule-serum",
+   "product_type": "Single Product",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/mixsoon_best_seller_3_retianl.png?v=1794872370"
+    }
+   ]
+  },
+  {
+   "title": "🏆 TOP 4 | mixsoon Bean Copper Peptides Firming Serum 30ml",
+   "handle": "mixsoon-bean-copper-peptides-firming-serum-30ml",
+   "product_type": "Single Product",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/mixsoon_best_seller_4_bean_copper_peptide.png?v=1794872418"
+    }
+   ]
+  },
+  {
+   "title": "🏆 TOP 5 | mixsoon Double Cleansing Duo Set",
+   "handle": "mixsoon-double-cleansing-set",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/mixsoon_best_seller_5_double_cleansing_1.png?v=1794872563"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Bean Sunscreen 50ml",
+   "handle": "mixsoon-bean-sunscreen-50ml",
+   "product_type": "Suncream",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/2560__1.jpg?v=1766386555"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Centella Cleansing Foam 150ml",
+   "handle": "mixsoon-centella-cleansing-foam-150ml",
+   "product_type": "Cleansing",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/Centella_cleansing_foam_170038ad-56c9-407d-a0c4-6fbcc220701a.png?v=1775108055"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Bean Glass Skin Duo / Bean Essence 50ml + Bean Cream 50ml",
+   "handle": "mixsoon-bean-essence-bean-cream-set",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/beanduonukki_7442919d-7d8a-46ff-897f-44845c55a88d.png?v=1790131144"
+    }
+   ]
+  },
+  {
+   "title": "🏆 BEST SELLER ON SALE | mixsoon PDRN Collagen Tinted Moisturizer | All 10 Shades",
+   "handle": "mixsoon-pdrn-collagen-tinted-moisturizer",
+   "product_type": "Cream & Balm",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/jpg_7b2de56c-1ea4-4544-a76a-a16f9411adbd.jpg?v=1780381914"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon 7-Step Korean Skincare Routine Set",
+   "handle": "mixsoon-7-step-korean-skincare-routine-set",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/shopify_tn_bundle_07.jpg?v=1765788764"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon PDRN Tinted Custom Cushion Duo | Choose Your Shade",
+   "handle": "custom-cushion-duo-no-10",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/6ddfc1bd48ad6109dca74dd65394e37b_bc1aaa23-f806-4e96-b2d1-29fb3d533d36.png?v=1782288516"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Daily Mask Pack 20ml X 10 sheets 1SET- 7-Mask Routine Pore Minimizer, Tone-Up, Glass Skin, Calming, Tightening, Brightening, Moisture, and Total Care Masks Korean Skincare",
+   "handle": "mixsoon-7-day-routine-daily-mask-sheets-x10-pore-minimizer-tone-up-glass-skin-calming-tightening-brightening-moisture-and-total-care-masks-korean-skincare",
+   "product_type": "Mask Pack",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/1_315f4f98-1e03-40c6-a891-56efec620308.jpg?v=1739930372"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Bean Collagen Hydrogel Mask Pack (1PACK 5EA)",
+   "handle": "mixsoon-bean-collagen-hydrogel-mask-5ea",
+   "product_type": "Mask Pack",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/Bean_Collagen_Hydrogel_Mask_Pack_1PACK_5EA.jpg?v=1775105980"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Bean Cleansing Oil 195ml",
+   "handle": "mixsoon-bean-cleansing-oil-195ml",
+   "product_type": "Cleansing",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/Bean_Cleansing_Oil_195ml.png?v=1790132160"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Complete Glass Skin Set",
+   "handle": "mixsoon-complete-glass-skin-set-1",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/US_____8_cce887d0-ff24-4f30-863a-5e45054422ff.jpg?v=1752469545"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Bean Nourishing Care Set",
+   "handle": "mixsoon-bean-nourishing-care-set-1",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/1_308fdc7f-3ff9-4cc9-b572-acbc757bfabc.webp?v=1752456377"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Sun-Protected tinted Glow Duo | Choose Your Shade",
+   "handle": "mixsoon-sun-protected-tinted-glow-duo-choose-your-shade",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/tinted_3de0a9fc-b61d-49f1-8f0e-f749b33cc3d1.png?v=1784018949"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Essential Glass Skin Duo Set",
+   "handle": "essential-glass-skin-duo-set",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/essentialglassskinduo.png?v=1770799859"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Mix&Match Case+Puff",
+   "handle": "mixsoon-mix-match-case-tinted-puff",
+   "product_type": "Beauty Tools",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/Please_enter_a_title._11.jpg?v=1781673878"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Bean Barrier Duo / Bean Sunscreen 50ml + Bean Cream 50ml",
+   "handle": "bean-barrier-duo",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/a45e74003f4f03ca1421c2efc1160361.jpg?v=1781762835"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Glacier Water Hyaluronic Acid Serum 30ml",
+   "handle": "mixsoon-glacier-water-hyaluronic-acid-serum-300ml-copy",
+   "product_type": "Special Care",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/14___30ml.jpg?v=1733819652"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Bifida Toner Pad",
+   "handle": "mixsoon-bifida-toner-pad",
+   "product_type": "Toner & Mist",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/255605c47f5305a46766d5928841bc07.png?v=1783408282"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Bean Toner Pad",
+   "handle": "mixsoon-bean-toner-pad",
+   "product_type": "Toner & Mist",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/b86042891b0ffd284767ca29c2cc30e6.png?v=1783408387"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Galactomyces Toner Pad",
+   "handle": "mixsoon-galactomyces-toner-pad",
+   "product_type": "Toner & Mist",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/3e863b3cc6367c3782c95dc727a8d842.png?v=1783408519"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Centella Toner Pad",
+   "handle": "mixsoon-centella-toner-pad",
+   "product_type": "Toner & Mist",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/ac44f2136e547fa9e9b72609bad40e92.png?v=1783408251"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Soybean Milk Pad (10ea)",
+   "handle": "mixsoon-soybean-milk-pad-10ea",
+   "product_type": "Mask Pack",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/52f1a0139a4e89c1faf07642cc5763d5.jpg?v=1766390260"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Centella Cleansing Water 300ml",
+   "handle": "mixsoon-centella-cleansing-water-300ml",
+   "product_type": "Cleansing",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/1_c0f21b7b-c0ce-4877-ac20-8e6aca937c2b.jpg?v=1710394702"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Bean Eye Cream 20ml",
+   "handle": "mixsoon-bean-eye-cream-20ml",
+   "product_type": "Cream & Balm",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/MX_1x1_beaneyecream.jpg?v=1701937287"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Soybean Milk Serum 50ml",
+   "handle": "mixsoon-soybean-milk-serum-50ml",
+   "product_type": "Serum",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/b4d840972dc49774537b0d48ddd11168.png?v=1782357449"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Glacier Water Hyaluronic Acid Serum 300ml",
+   "handle": "mixsoon-glacier-water-hyaluronic-acid-serum-300ml",
+   "product_type": "Special Care",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/300ml___1_4d05e0a2-ad7d-4dff-a7fb-9941b7393b23.jpg?v=1710388577"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Bean Cream 65ml",
+   "handle": "mixsoon-bean-cream-25ml-copy",
+   "product_type": "Cream & Balm",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/bean65.png?v=1782362567"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Bean Cleansing Oil 100ml",
+   "handle": "mixsoon-bean-cleansing-oil-195ml-copy",
+   "product_type": "Cleansing",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/oil100.png?v=1782363017"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Daily Mask Weekly Care Set (7ea)",
+   "handle": "mixsoon-daily-mask-pack-20ml-x-10-sheets-7-mask-routine-pore-minimizer-tone-up-glass-skin-calming-tightening-brightening-moisture-and-total-care-masks-korean-skincare-copy-1",
+   "product_type": "Mask Pack",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/38193e63e3666e99cf7acad5b2743b94.jpg?v=1742358688"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Bean Glow Routine",
+   "handle": "bean-glow-routine",
+   "product_type": "Set",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/Bean_Glow_Routine_01e0bc2c-0b3c-47f7-9309-619df114c49b.png?v=1779079992"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Melting Collagen Eye Film",
+   "handle": "mixsoon-melting-collagen-eye-film",
+   "product_type": "Mask Pack",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/0_f5de6671-5584-4067-a183-f3b662dca6f0.jpg?v=1721893246"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Glacier Water Hyaluronic Acid Serum 100ml",
+   "handle": "mixsoon-glacier-water-hyaluronic-acid-serum-30ml-copy-1",
+   "product_type": "Special Care",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/100ml___1_10829c26-a31e-4d46-a2be-34189a7e9488.jpg?v=1735538220"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Bean Cream 25ml",
+   "handle": "mixsoon-bean-cream-25ml",
+   "product_type": "Cream & Balm",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/bean25.png?v=1782363159"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Glacier Water Ice Soothing Gel 150ml",
+   "handle": "mixsoon-glacier-water-ice-soothing-gel-150ml",
+   "product_type": "Mask Pack",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/Glacier_Water_Ice_Soothing_gel.jpg?v=1775105011"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Galactomyces Ferment Essence 30ml",
+   "handle": "mixsoon-galactomyces-ferment-essence-30ml",
+   "product_type": "Essence",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/30_97ce85f1-cd5d-4801-998a-55e1c08542f0.png?v=1782363262"
+    }
+   ]
+  },
+  {
+   "title": "mixsoon Heartleaf Toner 300ml",
+   "handle": "mixsoon-heartleaf-toner-300ml",
+   "product_type": "Toner & Mist",
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0797/3299/8445/files/300ml___1_ec810f80-3452-4347-9e77-fc2bcd293deb.jpg?v=1724656728"
+    }
+   ]
+  }
+ ]
+}
