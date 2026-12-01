@@ -1483,5 +1483,14 @@
     "image": "mediheal/vita-collagen-eye-ampoule-patch.png",
     "sourceUrl": "https://www.medihealus.com/products/vita-collagen-eye-ampoule-patch",
     "featured": false
+  },
+  {
+    "id": "menokin--30-seconds-quick-bubble-mask",
+    "brand": "menokin",
+    "name": "30 Seconds Quick Bubble Mask",
+    "category": "mask",
+    "image": "menokin/30-seconds-quick-bubble-mask.jpg",
+    "sourceUrl": "https://menokin.co.kr/product/detail.html?product_no=58",
+    "featured": false
   }
 ]

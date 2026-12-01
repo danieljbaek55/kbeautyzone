@@ -42,6 +42,14 @@ export const StoreSchema = z.object({
 
 export const GroupSchema = z.object({ id: z.enum(GROUP_IDS), name: z.string() });
 export const BrandSchema = z.object({ id: z.string().regex(/^[a-z0-9-]+$/), name: z.string(), group: z.enum(GROUP_IDS) });
+export const SocialSchema = z.object({
+  platform: z.enum(['instagram', 'tiktok']),
+  url: z.string().url(),
+  handle: z.string(),
+  caption: z.string(),
+  product: z.string().optional(),
+});
+
 export const ProductSchema = z.object({
   id: z.string(),
   brand: z.string(),

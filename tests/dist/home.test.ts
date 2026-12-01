@@ -76,3 +76,24 @@ describe('rest of home', () => {
     expect(main.querySelector(`.story a[href="${BASE}about/"]`)).not.toBeNull();
   });
 });
+
+describe('seen on Instagram', () => {
+  const sec = main.querySelector('.social')!;
+  it('shows both Reels with creator, caption and a link to Instagram', () => {
+    const cards = sec.querySelectorAll('.social-card');
+    expect(cards.map((c) => c.getAttribute('data-url'))).toEqual(['https://www.instagram.com/reel/DS7cE_tAUm8/', 'https://www.instagram.com/reel/DSpaeqRjsTC/']);
+    for (const c of cards) {
+      expect(text(c)).toContain('@dearthirtyy');
+      expect(c.querySelector('a[href^="https://www.instagram.com/reel/"]')).not.toBeNull();
+    }
+  });
+  it('points to the product it features', () => {
+    expect(text(sec)).toContain('Menokin');
+    expect(text(sec)).toContain('30 Seconds Quick Bubble Mask');
+    expect(text(sec.querySelector('.hd'))).toContain('Featuring Menokin 30 Seconds Quick Bubble Mask');
+  });
+  it('does not load Instagram until someone presses play', () => {
+    expect(home.querySelector('script[src*="instagram.com"]')).toBeNull();
+  });
+});
+

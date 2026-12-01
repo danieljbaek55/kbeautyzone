@@ -1,5 +1,5 @@
 import type { z } from 'astro/zod';
-import type { BrandSchema, GroupSchema, ProductSchema, StoreSchema, DayHoursSchema, GROUP_IDS, CATEGORIES } from './schemas';
+import type { BrandSchema, GroupSchema, ProductSchema, SocialSchema, StoreSchema, DayHoursSchema, GROUP_IDS, CATEGORIES } from './schemas';
 
 export type GroupId = (typeof GROUP_IDS)[number];
 export type Category = (typeof CATEGORIES)[number];
@@ -8,6 +8,7 @@ export type Store = z.infer<typeof StoreSchema>;
 export type Group = z.infer<typeof GroupSchema>;
 export type Brand = z.infer<typeof BrandSchema>;
 export type Product = z.infer<typeof ProductSchema>;
+export type SocialPost = z.infer<typeof SocialSchema>;
 
 export function storesForGroup(stores: Store[], group: GroupId): Store[] {
   return stores.filter((s) => s.groups.includes(group));

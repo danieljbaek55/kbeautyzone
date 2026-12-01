@@ -53,6 +53,9 @@ describe('products page', () => {
   it('says to call ahead', () => {
     expect(text(p.querySelector('main'))).toContain('Selection varies by store, so call ahead to check.');
   });
+  it('includes the Menokin bubble mask', () => {
+    expect(text(p.querySelector('[data-brand="menokin"]'))).toContain('30 Seconds Quick Bubble Mask');
+  });
   it('has category and brand filters', () => {
     expect(p.querySelector('select[name="category"]')).not.toBeNull();
     expect(p.querySelector('select[name="brand"]')).not.toBeNull();
@@ -62,6 +65,7 @@ describe('products page', () => {
 describe('brands, edit, about, 404', () => {
   it('brands page groups by the five counters', () => {
     const b = loadPage('/brands/');
+    expect(text(b.querySelector('main'))).toContain('Menokin');
     expect(b.querySelectorAll('main section h2').map((h) => text(h))).toEqual(['Aritaum', 'Nature Collection', 'Shiseido', 'Clé de Peau Beauté', 'K-Beauty Zone Collection']);
   });
   it('edit page lists featured products (or a placeholder)', () => {

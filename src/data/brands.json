@@ -1,23 +1,112 @@
 [
-  { "id": "sulwhasoo", "name": "Sulwhasoo", "group": "aritaum" },
-  { "id": "iope", "name": "IOPE", "group": "aritaum" },
-  { "id": "hanyul", "name": "Hanyul", "group": "aritaum" },
-  { "id": "laneige", "name": "Laneige", "group": "aritaum" },
-  { "id": "innisfree", "name": "Innisfree", "group": "aritaum" },
-  { "id": "whoo", "name": "The History of Whoo", "group": "nature-collection" },
-  { "id": "ohui", "name": "OHUI", "group": "nature-collection" },
-  { "id": "sooryehan", "name": "Sooryehan", "group": "nature-collection" },
-  { "id": "beyond", "name": "Beyond", "group": "nature-collection" },
-  { "id": "the-face-shop", "name": "The Face Shop", "group": "nature-collection" },
-  { "id": "shiseido", "name": "Shiseido", "group": "shiseido" },
-  { "id": "cle-de-peau", "name": "Clé de Peau Beauté", "group": "cle-de-peau" },
-  { "id": "mixsoon", "name": "mixsoon", "group": "kbz-collection" },
-  { "id": "round-lab", "name": "Round Lab", "group": "kbz-collection" },
-  { "id": "charmzone", "name": "Charmzone", "group": "kbz-collection" },
-  { "id": "biodance", "name": "Biodance", "group": "kbz-collection" },
-  { "id": "anua", "name": "Anua", "group": "kbz-collection" },
-  { "id": "age20s", "name": "AGE20's", "group": "kbz-collection" },
-  { "id": "beauty-of-joseon", "name": "Beauty of Joseon", "group": "kbz-collection" },
-  { "id": "cosrx", "name": "COSRX", "group": "kbz-collection" },
-  { "id": "mediheal", "name": "Mediheal", "group": "kbz-collection" }
+  {
+    "id": "sulwhasoo",
+    "name": "Sulwhasoo",
+    "group": "aritaum"
+  },
+  {
+    "id": "iope",
+    "name": "IOPE",
+    "group": "aritaum"
+  },
+  {
+    "id": "hanyul",
+    "name": "Hanyul",
+    "group": "aritaum"
+  },
+  {
+    "id": "laneige",
+    "name": "Laneige",
+    "group": "aritaum"
+  },
+  {
+    "id": "innisfree",
+    "name": "Innisfree",
+    "group": "aritaum"
+  },
+  {
+    "id": "whoo",
+    "name": "The History of Whoo",
+    "group": "nature-collection"
+  },
+  {
+    "id": "ohui",
+    "name": "OHUI",
+    "group": "nature-collection"
+  },
+  {
+    "id": "sooryehan",
+    "name": "Sooryehan",
+    "group": "nature-collection"
+  },
+  {
+    "id": "beyond",
+    "name": "Beyond",
+    "group": "nature-collection"
+  },
+  {
+    "id": "the-face-shop",
+    "name": "The Face Shop",
+    "group": "nature-collection"
+  },
+  {
+    "id": "shiseido",
+    "name": "Shiseido",
+    "group": "shiseido"
+  },
+  {
+    "id": "cle-de-peau",
+    "name": "Clé de Peau Beauté",
+    "group": "cle-de-peau"
+  },
+  {
+    "id": "mixsoon",
+    "name": "mixsoon",
+    "group": "kbz-collection"
+  },
+  {
+    "id": "round-lab",
+    "name": "Round Lab",
+    "group": "kbz-collection"
+  },
+  {
+    "id": "charmzone",
+    "name": "Charmzone",
+    "group": "kbz-collection"
+  },
+  {
+    "id": "biodance",
+    "name": "Biodance",
+    "group": "kbz-collection"
+  },
+  {
+    "id": "anua",
+    "name": "Anua",
+    "group": "kbz-collection"
+  },
+  {
+    "id": "age20s",
+    "name": "AGE20's",
+    "group": "kbz-collection"
+  },
+  {
+    "id": "beauty-of-joseon",
+    "name": "Beauty of Joseon",
+    "group": "kbz-collection"
+  },
+  {
+    "id": "cosrx",
+    "name": "COSRX",
+    "group": "kbz-collection"
+  },
+  {
+    "id": "mediheal",
+    "name": "Mediheal",
+    "group": "kbz-collection"
+  },
+  {
+    "id": "menokin",
+    "name": "Menokin",
+    "group": "kbz-collection"
+  }
 ]
