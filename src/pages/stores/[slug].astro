@@ -31,7 +31,7 @@ const productCount = products.filter((p) => storesForProduct(p, brands, stores).
         <h1>{store.city}</h1>
         <p class="where">{where}</p>
         <address>{store.address.street}<br />{store.address.city}, {store.address.state} {store.address.zip}</address>
-        <p class="status" data-status>{hoursSummary(store)}</p>
+        <p class="status" data-status hidden>{hoursSummary(store)}</p>
         <p class="hours">{hoursSummary(store)}</p>
         <div class="acts">
           <a class="btn directions" href={store.mapsUrl} target="_blank" rel="noopener">Directions</a>
@@ -94,6 +94,8 @@ const productCount = products.filter((p) => storesForProduct(p, brands, stores).
   @media (max-width: 760px) {
     .top { grid-template-columns: 1fr; }
     .media { order: -1; border-left: 0; min-height: 220px; }
+    .photos :global(img:not(:first-child)) { display: none; }
+    .photos :global(img:first-child) { max-height: 260px; }
     .acts > * { flex: 1; text-align: center; }
   }
 </style>

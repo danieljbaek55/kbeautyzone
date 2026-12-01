@@ -29,6 +29,10 @@ describe('store pages', () => {
     expect(c.querySelectorAll('main img').length).toBe(0);
     expect(text(c.querySelector('main'))).toContain('Clé de Peau');
   });
+  it('stores index: Call menus open toward the left (links are right-aligned)', () => {
+    const s = loadPage('/stores/');
+    for (const d of s.querySelectorAll('[data-store-list] details.call')) expect(d.classList.contains('align-end')).toBe(true);
+  });
   it('stores index lists all four with use-my-location', () => {
     const s = loadPage('/stores/');
     expect(s.querySelectorAll('[data-store-list] > [data-store]').length).toBe(4);
@@ -64,11 +68,31 @@ describe('brands, edit, about, 404', () => {
     const e = loadPage('/edit/');
     expect(e.querySelectorAll('main article.product').length).toBe(featuredProducts.length);
   });
-  it('about page says family-owned', () => {
-    expect(text(loadPage('/about/').querySelector('main')).toLowerCase()).toContain('family-owned');
+  describe('about page', () => {
+    const a = loadPage('/about/');
+    it('leads with a big Family-owned headline', () => {
+      expect(text(a.querySelector('main h1')).replace(/\s/g, '')).toContain('Family-owned');
+    });
+    it('shows the real team photo', () => {
+      expect(a.querySelector('main .intro img')!.getAttribute('src')).toMatch(/fairfax-aritaum-counter/);
+    });
+    it('has three cards for the three promises', () => {
+      const cards = a.querySelectorAll('main .pillar');
+      expect(cards.map((c) => text(c.querySelector('h2')))).toEqual(['Authorized dealer', 'Inside H Mart', 'Local & personal']);
+    });
+    it('has the store facts and a way to find a store', () => {
+      expect(text(a.querySelector('main .facts'))).toContain('4');
+      expect(a.querySelector(`main a[href$="stores/"]`)).not.toBeNull();
+    });
   });
-  it('404 page exists', () => {
-    expect(text(loadPage('/404.html').querySelector('main'))).toContain('Find a store');
+  it('404 page exists, is noindex and has no canonical', () => {
+    const nf = loadPage('/404.html');
+    expect(text(nf.querySelector('main'))).toContain('Find a store');
+    expect(nf.querySelector('meta[name="robots"]')!.getAttribute('content')).toContain('noindex');
+    expect(nf.querySelector('link[rel="canonical"]')).toBeNull();
+  });
+  it('store pages show hours once without JS (live status starts hidden)', () => {
+    expect(loadPage('/stores/fairfax/').querySelector('main [data-status]')!.hasAttribute('hidden')).toBe(true);
   });
 });
 

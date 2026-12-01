@@ -8,6 +8,9 @@ export function initStoreStatus(root: ParentNode, now: Date = new Date()): void 
     const status = getStoreStatus(src, now);
     el.dataset.open = String(status.open);
     const label = el.querySelector('[data-status]');
-    if (label) label.textContent = status.label;
+    if (label) {
+      label.textContent = status.label;
+      (label as HTMLElement).hidden = false;
+    }
   }
 }

@@ -10,9 +10,17 @@ export function initUseLocation(button: HTMLElement, list: HTMLElement, geo: Geo
     button.hidden = true;
     return;
   }
+  const label = button.textContent;
+  const done = () => {
+    button.textContent = label;
+    button.removeAttribute('aria-busy');
+  };
   button.addEventListener('click', () => {
+    button.textContent = 'Locating…';
+    button.setAttribute('aria-busy', 'true');
     geo.getCurrentPosition(
       ({ coords }) => {
+        done();
         const items = Array.from(list.querySelectorAll<HTMLElement>(':scope > [data-store]')).map((el) => ({
           el,
           geo: { lat: Number(el.dataset.lat), lng: Number(el.dataset.lng) },
@@ -23,8 +31,10 @@ export function initUseLocation(button: HTMLElement, list: HTMLElement, geo: Geo
           list.appendChild(el);
         }
         if (note) note.hidden = true;
+        if (button.hasAttribute('data-scroll')) list.scrollIntoView({ behavior: 'smooth', block: 'start' });
       },
       () => {
+        done();
         if (note) {
           note.textContent = NOTE;
           note.hidden = false;

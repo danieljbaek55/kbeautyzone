@@ -31,6 +31,26 @@ describe('use my location', () => {
     expect(note().hidden).toBe(false);
     expect(note().textContent).toBe("Couldn't get your location — showing all stores.");
   });
+  it('says "Locating…" while waiting and restores the label after', () => {
+    let resolve!: () => void;
+    const slowGeo = { getCurrentPosition: (ok: PositionCallback) => { resolve = () => ok({ coords: { latitude: 39.2, longitude: -76.86 } } as GeolocationPosition); } } as unknown as Geolocation;
+    initUseLocation(btn(), list(), slowGeo);
+    const label = btn().textContent;
+    btn().click();
+    expect(btn().textContent).toBe('Locating…');
+    expect(btn().getAttribute('aria-busy')).toBe('true');
+    resolve();
+    expect(btn().textContent).toBe(label);
+    expect(btn().hasAttribute('aria-busy')).toBe(false);
+  });
+  it('scrolls the list into view when the button asks for it (hero button on phones)', () => {
+    let scrolled = false;
+    list().scrollIntoView = () => { scrolled = true; };
+    btn().setAttribute('data-scroll', '');
+    initUseLocation(btn(), list(), fakeGeo({ lat: 39.2037, lng: -76.861 }));
+    btn().click();
+    expect(scrolled).toBe(true);
+  });
   it('hides the button when geolocation is unsupported', () => {
     initUseLocation(btn(), list(), undefined);
     expect(btn().hidden).toBe(true);

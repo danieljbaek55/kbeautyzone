@@ -27,6 +27,9 @@ describe('home hero', () => {
     const allCss = readdirSync(dir).filter((f: string) => f.endsWith('.css')).map((f: string) => readFileSync(join(dir, f), 'utf8')).join('');
     expect(allCss).toMatch(/\[hidden\]\s*{\s*display:\s*none\s*!important/);
   });
+  it('hero location button scrolls to the store list', () => {
+    expect(main.querySelector('.hero [data-use-location]')!.hasAttribute('data-scroll')).toBe(true);
+  });
   it('uses the real Fairfax counter photo', () => {
     expect(main.querySelector('.hero img')!.getAttribute('src')).toMatch(/fairfax-aritaum-counter/);
   });

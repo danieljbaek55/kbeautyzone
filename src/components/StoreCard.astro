@@ -17,7 +17,7 @@ const state = store.state === 'VA' ? 'Virginia' : 'Maryland';
   <p class="status" data-status>{hoursSummary(store)}</p>
   <div class="acts">
     <a class="textlink directions" href={store.mapsUrl} target="_blank" rel="noopener">Directions</a>
-    <CallButton store={store} />
+    <CallButton store={store} align={layout === 'row' ? 'end' : 'start'} />
   </div>
 </Tag>
 <style>
@@ -33,7 +33,7 @@ const state = store.state === 'VA' ? 'Virginia' : 'Maryland';
   [data-open='true'] .status::before, [data-open='false'] .status::before { content: '● '; }
   .acts { margin-top: auto; padding-top: 14px; display: flex; gap: 18px; align-items: center; }
   .row { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 18px var(--pad); }
-  .row .acts { grid-column: 2; grid-row: 1 / span 4; flex-direction: column; align-items: stretch; padding: 0; justify-content: center; }
+  .row .acts { grid-column: 2; grid-row: 1 / span 4; flex-direction: column; align-items: flex-end; gap: 14px; padding: 0; justify-content: center; }
   @media (max-width: 760px) {
     .strip { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; padding: 16px var(--pad); }
     .strip .acts { grid-column: 2; grid-row: 1 / span 4; flex-direction: column; align-items: stretch; padding: 0; justify-content: center; gap: 8px; }

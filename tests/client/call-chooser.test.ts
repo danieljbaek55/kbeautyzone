@@ -19,6 +19,24 @@ describe('call chooser', () => {
     expect(a().open).toBe(false);
     expect(b().open).toBe(true);
   });
+  it('Escape returns focus to the Call button', () => {
+    a().open = true;
+    a().dispatchEvent(new Event('toggle'));
+    (a().querySelector('a') as HTMLElement).focus();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(document.activeElement).toBe(a().querySelector('summary'));
+  });
+  it('clicking outside closes it', () => {
+    a().open = true;
+    a().dispatchEvent(new Event('toggle'));
+    document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(a().open).toBe(false);
+  });
+  it('clicking inside keeps it open', () => {
+    a().open = true;
+    a().querySelector('a')!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(a().open).toBe(true);
+  });
   it('Escape closes an open chooser', () => {
     a().open = true;
     a().dispatchEvent(new Event('toggle'));

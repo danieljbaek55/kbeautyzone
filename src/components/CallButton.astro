@@ -1,15 +1,15 @@
 ---
 import type { Store } from '../lib/catalog';
 import { telHref } from '../lib/phone';
-interface Props { store: Store; variant?: 'link' | 'button' }
-const { store, variant = 'link' } = Astro.props;
+interface Props { store: Store; variant?: 'link' | 'button'; align?: 'start' | 'end' }
+const { store, variant = 'link', align = variant === 'button' ? 'end' : 'start' } = Astro.props;
 const [only] = store.counters;
 const cls = variant === 'button' ? 'btn btn-outline' : 'textlink';
 ---
 {store.counters.length === 1 ? (
   <a class={cls} href={telHref(only.phone)} aria-label={`Call ${only.name} at K-Beauty Zone ${store.city}, ${only.phone}`}>Call</a>
 ) : (
-  <details class:list={['call', { 'align-end': variant === 'button' }]}>
+  <details class:list={['call', { 'align-end': align === 'end' }]}>
     <summary class={cls}>Call</summary>
     <ul>
       {store.counters.map((c) => (
