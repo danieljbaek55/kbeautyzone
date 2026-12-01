@@ -3,7 +3,7 @@
  * Pulls each brand's core products into src/data/products.json and saves their photos
  * under src/assets/products/. Respects products.exclude.json and products.manual.json.
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CATEGORIES } from '../../src/lib/schemas';
 import type { Brand, Product } from '../../src/lib/catalog';
@@ -101,3 +101,15 @@ products.sort((a, b) =>
 );
 writeFileSync(join(DATA, 'products.json'), JSON.stringify(products, null, 2) + '\n');
 console.log(`\nWrote ${products.length} products to src/data/products.json`);
+
+// Remove photos no product uses any more (e.g. after adding to products.exclude.json).
+if (!onlyBrand && existsSync(IMAGES)) {
+  const used = new Set([...products, ...manual].map((p) => p.image));
+  let removed = 0;
+  for (const brandDir of readdirSync(IMAGES)) {
+    for (const f of readdirSync(join(IMAGES, brandDir))) {
+      if (!used.has(`${brandDir}/${f}`)) { rmSync(join(IMAGES, brandDir, f)); removed++; }
+    }
+  }
+  if (removed) console.log(`Removed ${removed} unused photos.`);
+}
