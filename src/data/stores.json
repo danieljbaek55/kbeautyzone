@@ -1,0 +1,272 @@
+[
+  {
+    "slug": "fairfax",
+    "city": "Fairfax",
+    "state": "VA",
+    "locationNote": "near the food court",
+    "address": {
+      "street": "10780 Fairfax Blvd",
+      "city": "Fairfax",
+      "state": "VA",
+      "zip": "22030"
+    },
+    "geo": {
+      "lat": 38.857815,
+      "lng": -77.3319908
+    },
+    "hours": {
+      "mon": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "tue": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "wed": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "thu": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "fri": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "sat": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "sun": {
+        "open": "10:00",
+        "close": "19:30"
+      }
+    },
+    "overrides": [],
+    "counters": [
+      {
+        "name": "Aritaum",
+        "phone": "703-267-6669"
+      },
+      {
+        "name": "Nature Collection",
+        "phone": "703-277-1081"
+      },
+      {
+        "name": "Shiseido",
+        "phone": "703-359-7080"
+      }
+    ],
+    "groups": [
+      "aritaum",
+      "nature-collection",
+      "shiseido",
+      "kbz-collection"
+    ],
+    "photos": [
+      {
+        "src": "fairfax-aritaum-counter.jpg",
+        "alt": "The K-Beauty Zone team at the Aritaum counter inside H Mart Fairfax"
+      },
+      {
+        "src": "fairfax-nature-collection.png",
+        "alt": "Nature Collection shelves with The History of Whoo, OHUI and su:m37 at H Mart Fairfax"
+      },
+      {
+        "src": "fairfax-shiseido.jpg",
+        "alt": "The Shiseido counter at H Mart Fairfax"
+      }
+    ],
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=H+Mart+Fairfax%2C+10780+Fairfax+Blvd%2C+Fairfax%2C+VA+22030"
+  },
+  {
+    "slug": "centreville",
+    "city": "Centreville",
+    "state": "VA",
+    "locationNote": null,
+    "address": {
+      "street": "13818 Braddock Rd",
+      "city": "Centreville",
+      "state": "VA",
+      "zip": "20121"
+    },
+    "geo": {
+      "lat": 38.8377952,
+      "lng": -77.4273172
+    },
+    "hours": {
+      "mon": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "tue": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "wed": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "thu": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "fri": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "sat": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "sun": {
+        "open": "10:00",
+        "close": "19:30"
+      }
+    },
+    "overrides": [],
+    "counters": [
+      {
+        "name": "Shiseido & Clé de Peau",
+        "phone": "571-655-2269"
+      },
+      {
+        "name": "Nature Collection",
+        "phone": "571-655-2223"
+      }
+    ],
+    "groups": [
+      "nature-collection",
+      "shiseido",
+      "cle-de-peau",
+      "kbz-collection"
+    ],
+    "photos": [],
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=H+Mart+Centreville%2C+13818+Braddock+Rd%2C+Centreville%2C+VA+20121"
+  },
+  {
+    "slug": "ellicott-city",
+    "city": "Ellicott City",
+    "state": "MD",
+    "locationNote": "near the pharmacy",
+    "address": {
+      "street": "3301 N Ridge Rd",
+      "city": "Ellicott City",
+      "state": "MD",
+      "zip": "21043"
+    },
+    "geo": {
+      "lat": 39.2805394,
+      "lng": -76.8165147
+    },
+    "hours": {
+      "mon": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "tue": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "wed": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "thu": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "fri": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "sat": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "sun": {
+        "open": "10:00",
+        "close": "19:30"
+      }
+    },
+    "overrides": [],
+    "counters": [
+      {
+        "name": "Aritaum",
+        "phone": "410-480-8027"
+      },
+      {
+        "name": "Nature Collection",
+        "phone": "410-480-8028"
+      }
+    ],
+    "groups": [
+      "aritaum",
+      "nature-collection",
+      "kbz-collection"
+    ],
+    "photos": [],
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=H+Mart+Ellicott+City%2C+3301+N+Ridge+Rd%2C+Ellicott+City%2C+MD+21043"
+  },
+  {
+    "slug": "frederick",
+    "city": "Frederick",
+    "state": "MD",
+    "locationNote": "near the food court",
+    "address": {
+      "street": "1063 W Patrick St, Ste A",
+      "city": "Frederick",
+      "state": "MD",
+      "zip": "21702"
+    },
+    "geo": {
+      "lat": 39.4187789,
+      "lng": -77.4464826
+    },
+    "hours": {
+      "mon": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "tue": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "wed": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "thu": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "fri": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "sat": {
+        "open": "10:00",
+        "close": "19:30"
+      },
+      "sun": {
+        "open": "10:00",
+        "close": "19:30"
+      }
+    },
+    "overrides": [],
+    "counters": [
+      {
+        "name": "Nature Collection",
+        "phone": "240-831-4957"
+      }
+    ],
+    "groups": [
+      "nature-collection",
+      "kbz-collection"
+    ],
+    "photos": [],
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=H+Mart+Frederick%2C+1063+W+Patrick+St%2C+Frederick%2C+MD+21702"
+  }
+]
