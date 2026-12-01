@@ -25,3 +25,18 @@ export function brandsByGroup(brands: Brand[]): Map<GroupId, Brand[]> {
   for (const b of brands) m.set(b.group, [...(m.get(b.group) ?? []), b]);
   return m;
 }
+
+/** A few products for the home page: featured picks first, then one per brand in brand order,
+ *  preferring a category the row doesn't show yet. */
+export function homePicks(products: Product[], brands: Brand[], n = 8): Product[] {
+  const picks = products.filter((p) => p.featured);
+  for (const b of brands) {
+    if (picks.length >= n) break;
+    if (picks.some((x) => x.brand === b.id)) continue;
+    const own = products.filter((x) => x.brand === b.id);
+    const shown = new Set(picks.map((x) => x.category));
+    const p = own.find((x) => !shown.has(x.category)) ?? own[0];
+    if (p) picks.push(p);
+  }
+  return picks.slice(0, n);
+}

@@ -1,33 +1,38 @@
 /**
- * Social posts render as lightweight cards. Instagram's player (and its tracking)
- * loads only after someone presses Play, and its script is added once.
+ * Instagram posts are rendered as plain blockquotes (a link that works without JS).
+ * Instagram's script turns them into video previews; it is added once, only when
+ * the posts come near the screen, so it never slows the first paint.
  */
 const IG_SCRIPT = 'https://www.instagram.com/embed.js';
+type IgWindow = Window & { instgrm?: { Embeds: { process(): void } } };
 
-export function initSocialEmbeds(root: Document | ParentNode = document): void {
+export function initSocialEmbeds(
+  root: Document | ParentNode = document,
+  IO: typeof IntersectionObserver | null = globalThis.IntersectionObserver ?? null,
+): void {
+  const posts = Array.from(root.querySelectorAll<HTMLElement>('blockquote.instagram-media'));
+  if (!posts.length) return;
   const doc = (root as Node).ownerDocument ?? (root as Document);
-  for (const btn of Array.from(root.querySelectorAll<HTMLButtonElement>('.social-card [data-play]'))) {
-    btn.addEventListener('click', () => {
-      const card = btn.closest<HTMLElement>('.social-card')!;
-      const url = card.dataset.url!;
-      const q = doc.createElement('blockquote');
-      q.className = 'instagram-media';
-      q.setAttribute('data-instgrm-permalink', url);
-      q.setAttribute('data-instgrm-version', '14');
-      const a = doc.createElement('a');
-      a.href = url;
-      a.textContent = 'View this post on Instagram';
-      q.appendChild(a);
-      card.replaceChildren(q);
-      card.classList.add('playing');
-      const w = doc.defaultView as (Window & { instgrm?: { Embeds: { process(): void } } }) | null;
-      if (w?.instgrm) w.instgrm.Embeds.process();
-      else if (!doc.querySelector(`script[src="${IG_SCRIPT}"]`)) {
-        const s = doc.createElement('script');
-        s.src = IG_SCRIPT;
-        s.async = true;
-        doc.head.appendChild(s);
-      }
-    });
-  }
+
+  let loaded = false;
+  const load = () => {
+    if (loaded) return;
+    loaded = true;
+    const w = doc.defaultView as IgWindow | null;
+    if (w?.instgrm) return w.instgrm.Embeds.process();
+    if (doc.querySelector(`script[src="${IG_SCRIPT}"]`)) return;
+    const s = doc.createElement('script');
+    s.src = IG_SCRIPT;
+    s.async = true;
+    doc.head.appendChild(s);
+  };
+
+  if (!IO) return load();
+  const io = new IO((entries) => {
+    if (entries.some((e) => e.isIntersecting)) {
+      io.disconnect();
+      load();
+    }
+  }, { rootMargin: '600px 0px' });
+  for (const p of posts) io.observe(p);
 }

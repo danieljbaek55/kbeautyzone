@@ -1,30 +1,21 @@
 ---
-import ProductCard from './ProductCard.astro';
-import { social, products, brands, stores } from '../lib/data';
-import { storesForProduct } from '../lib/catalog';
-const featured = products.find((p) => p.id === social[0]?.product);
-const brandName = (id: string) => brands.find((b) => b.id === id)?.name ?? id;
+import { social } from '../lib/data';
 ---
 {social.length > 0 && (
   <section class="social rule-b" aria-labelledby="social-h">
     <div class="wrap inner">
       <div class="hd">
         <h2 id="social-h">Seen on Instagram<span class="kr" lang="ko">후기</span></h2>
-        {featured && <p class="small">{`Featuring ${brandName(featured.brand)} ${featured.name}, in store now.`}</p>}
       </div>
-      <div class="grid">
-        {featured && <ProductCard product={featured} stores={storesForProduct(featured, brands, stores)} allStores={stores.length} />}
-        {social.map((s) => (
-          <article class="social-card" data-social={s.platform} data-url={s.url}>
+      {social.map((s) => (
+        <div class="post">
+          <blockquote class="instagram-media" data-instgrm-permalink={s.url} data-instgrm-version="14">
             <p class="who label">@{s.handle}</p>
-            <blockquote class="quote">“{s.caption}”</blockquote>
-            <div class="acts">
-              <button class="btn play" type="button" data-play>▶ Play here</button>
-              <a class="textlink open" href={s.url} target="_blank" rel="noopener">Watch on Instagram</a>
-            </div>
-          </article>
-        ))}
-      </div>
+            <p class="quote">“{s.caption}”</p>
+            <a class="textlink" href={s.url} target="_blank" rel="noopener">Watch on Instagram</a>
+          </blockquote>
+        </div>
+      ))}
     </div>
   </section>
 )}
@@ -33,19 +24,16 @@ const brandName = (id: string) => brands.find((b) => b.id === id)?.name ?? id;
   initSocialEmbeds(document);
 </script>
 <style>
-  .inner { padding: var(--sp-5) var(--pad); }
-  .hd { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-4); }
+  .inner { padding: var(--sp-5) var(--pad); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); align-items: start; }
+  .hd { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); padding-top: var(--sp-1); }
   .kr { margin-left: 12px; }
-  .small { margin: 0; font-size: var(--fs-small); color: var(--muted); }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); align-items: stretch; }
-  .social-card { background: var(--deep); color: var(--ivory); display: flex; flex-direction: column; padding: var(--sp-4) var(--sp-3); min-height: 420px; }
+  .post { min-width: 0; display: flex; justify-content: center; }
+  /* Before Instagram's script runs (or if it is blocked), each post is a quiet card with a link. */
+  .post :global(.instagram-media) { margin: 0 !important; width: 100% !important; min-width: 0 !important; max-width: 420px !important; }
+  .post blockquote { background: var(--deep); color: var(--ivory); padding: var(--sp-4) var(--sp-3); min-height: 480px; display: flex; flex-direction: column; justify-content: space-between; gap: var(--sp-3); box-sizing: border-box; }
   .who { color: #d9c3a0; margin: 0; }
-  .quote { margin: auto 0; font-family: var(--font-display); font-size: var(--fs-heading); line-height: 1.4; }
-  .acts { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); flex-wrap: wrap; }
-  .play { background: var(--ivory); color: var(--ink); }
-  .open { color: var(--ivory); }
-  .social-card.playing { background: transparent; padding: 0; min-height: 0; }
-  .social-card.playing :global(.instagram-media) { margin: 0 !important; min-width: 0 !important; width: 100% !important; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } .social-card { min-height: 320px; } }
+  .quote { margin: 0; font-family: var(--font-display); font-size: var(--fs-heading); line-height: 1.4; }
+  .post blockquote .textlink { color: var(--ivory); align-self: flex-start; }
+  @media (max-width: 1000px) { .inner { grid-template-columns: 1fr 1fr; } .hd { grid-column: 1 / -1; } }
+  @media (max-width: 700px) { .inner { grid-template-columns: 1fr; } }
 </style>

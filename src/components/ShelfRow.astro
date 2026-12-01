@@ -1,0 +1,25 @@
+---
+import ProductCard from './ProductCard.astro';
+import { products, brands, stores } from '../lib/data';
+import { homePicks, storesForProduct } from '../lib/catalog';
+import { url } from '../lib/url';
+const picks = homePicks(products, brands, 8);
+---
+{picks.length > 0 && (
+  <section class="shelf-row rule-b" aria-labelledby="shelf-h">
+    <div class="wrap inner">
+      <div class="hd">
+        <h2 id="shelf-h">On our shelves<span class="kr" lang="ko">제품</span></h2>
+        <a class="textlink" href={url('/products/')}>All products →</a>
+      </div>
+      <div class="grid">{picks.map((p) => <ProductCard product={p} stores={storesForProduct(p, brands, stores)} allStores={stores.length} />)}</div>
+    </div>
+  </section>
+)}
+<style>
+  .inner { padding: var(--sp-5) var(--pad); }
+  .hd { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2); margin-bottom: var(--sp-4); }
+  .kr { margin-left: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4) var(--sp-3); }
+  @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+</style>

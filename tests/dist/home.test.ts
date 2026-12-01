@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BASE, loadPage, text } from './helpers';
-import { featuredProducts, stores } from '../../src/lib/data';
+import { products, brands, stores } from '../../src/lib/data';
+import { homePicks } from '../../src/lib/catalog';
 
 const home = loadPage('/');
 const main = home.querySelector('main')!;
@@ -53,6 +54,13 @@ describe('home store strip', () => {
     expect(main.querySelector('[data-store="frederick"] a[href="tel:+12408314957"]')).not.toBeNull();
     expect(main.querySelectorAll('[data-store="fairfax"] details.call a[href^="tel:"]').length).toBe(3);
   });
+  it('sits flush under the hero: no "Our stores" label or second Use my location button', () => {
+    const strip = main.querySelector('#stores')!;
+    expect(text(strip)).not.toContain('매장 안내');
+    expect(strip.querySelector('.head')).toBeNull();
+    expect(strip.querySelector('[data-use-location]')).toBeNull();
+    expect(main.querySelectorAll('[data-use-location]').length).toBe(1);
+  });
   it('Centreville says "Inside H Mart" without a wrong location', () => {
     expect(text(main.querySelector('[data-store="centreville"]'))).toContain('Inside H Mart');
     expect(text(main.querySelector('[data-store="centreville"]'))).not.toContain('food court');
@@ -69,8 +77,12 @@ describe('rest of home', () => {
     expect(row).toContain('Clé de Peau');
     expect(main.querySelectorAll('.brand-row img').length).toBe(0);
   });
-  it('The Edit row only when something is featured', () => {
-    expect(main.querySelector('.edit-row') !== null).toBe(featuredProducts.length > 0);
+  it('shows a few products from different brands, linking to all products', () => {
+    const row = main.querySelector('.shelf-row')!;
+    const ids = homePicks(products, brands, 8).map((p) => p.brand);
+    expect(row.querySelectorAll('.product').map((c) => c.getAttribute('data-brand'))).toEqual(ids);
+    expect(ids.length).toBe(8);
+    expect(row.querySelector(`a[href="${BASE}products/"]`)).not.toBeNull();
   });
   it('has the Our Story teaser linking to /about/', () => {
     expect(main.querySelector(`.story a[href="${BASE}about/"]`)).not.toBeNull();
@@ -79,21 +91,18 @@ describe('rest of home', () => {
 
 describe('seen on Instagram', () => {
   const sec = main.querySelector('.social')!;
-  it('shows both Reels with creator, caption and a link to Instagram', () => {
-    const cards = sec.querySelectorAll('.social-card');
-    expect(cards.map((c) => c.getAttribute('data-url'))).toEqual(['https://www.instagram.com/reel/DS7cE_tAUm8/', 'https://www.instagram.com/reel/DSpaeqRjsTC/']);
-    for (const c of cards) {
-      expect(text(c)).toContain('@dearthirtyy');
-      expect(c.querySelector('a[href^="https://www.instagram.com/reel/"]')).not.toBeNull();
-    }
+  it('shows both Reels as Instagram previews that link out without JS', () => {
+    const posts = sec.querySelectorAll('blockquote.instagram-media');
+    expect(posts.map((q) => q.getAttribute('data-instgrm-permalink'))).toEqual(['https://www.instagram.com/reel/DS7cE_tAUm8/', 'https://www.instagram.com/reel/DSpaeqRjsTC/']);
+    for (const q of posts) expect(q.querySelector('a[href^="https://www.instagram.com/reel/"]')).not.toBeNull();
   });
-  it('points to the product it features', () => {
-    expect(text(sec)).toContain('Menokin');
-    expect(text(sec)).toContain('30 Seconds Quick Bubble Mask');
-    expect(text(sec.querySelector('.hd'))).toContain('Featuring Menokin 30 Seconds Quick Bubble Mask');
+  it('just a title beside the Reels: no product card, featuring line or store link', () => {
+    expect(text(sec.querySelector('.hd h2'))).toContain('Seen on Instagram');
+    expect(text(sec)).not.toContain('Featuring');
+    expect(sec.querySelector('.hd a')).toBeNull();
+    expect(sec.querySelector('.product')).toBeNull();
   });
-  it('does not load Instagram until someone presses play', () => {
+  it('does not put Instagram\'s script in the page; it loads when the section is near', () => {
     expect(home.querySelector('script[src*="instagram.com"]')).toBeNull();
   });
 });
-

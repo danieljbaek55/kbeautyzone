@@ -3,11 +3,7 @@ import StoreCard from './StoreCard.astro';
 import { stores } from '../lib/data';
 ---
 <section class="strip-section" id="stores" aria-labelledby="stores-h">
-  <div class="head wrap">
-    <h2 id="stores-h" class="visually-hidden">Our stores</h2>
-    <span class="label">Our stores · <span lang="ko" class="kr">매장 안내</span></span>
-    <button class="textlink locate" type="button" data-use-location>Use my location</button>
-  </div>
+  <h2 id="stores-h" class="visually-hidden">Our stores</h2>
   <p class="note wrap" data-location-note hidden></p>
   <ol class="strip wrap" data-store-list>
     {stores.map((s) => <StoreCard store={s} layout="strip" />)}
@@ -22,15 +18,11 @@ import { stores } from '../lib/data';
 </script>
 <style>
   .strip-section { border-bottom: 1px solid var(--rule); }
-  .head { display: flex; justify-content: space-between; align-items: baseline; padding: var(--sp-4) var(--pad) var(--sp-1); }
-  .head .kr { font-size: var(--fs-label); letter-spacing: var(--ls-kr); }
-  .locate { background: none; border: 0; border-bottom: 1px solid currentColor; cursor: pointer; color: var(--ink); padding: 0 0 1px; }
-  .note { margin: 8px 0 0; padding: 0 var(--pad); font-size: var(--fs-small); color: var(--muted); }
+  .note { margin: 0; padding: var(--sp-2) var(--pad) 0; font-size: var(--fs-small); color: var(--muted); }
   .strip { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
   .strip > :global(li) { border-right: 1px solid var(--rule); }
   .strip > :global(li:last-child) { border-right: 0; }
   @media (max-width: 760px) {
-    .head .locate { display: none; }
     .strip { grid-template-columns: 1fr; }
     .strip > :global(li) { border-right: 0; border-top: 1px solid var(--rule); }
   }
