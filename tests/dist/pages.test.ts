@@ -53,6 +53,22 @@ describe('call chooser on store pages', () => {
 
 describe('products page', () => {
   const p = loadPage('/products/');
+  it('says the list is a sample, not everything we carry', () => {
+    expect(text(p.querySelector('.page-head'))).toMatch(/sample of what we carry/i);
+    expect(text(p.querySelector('.page-head'))).toMatch(/ask us in store/i);
+  });
+  it('has a labeled search box, and every card carries brand + name for it', () => {
+    const q = p.querySelector('[data-filters] input[type="search"][name="q"]')!;
+    expect(q).not.toBeNull();
+    expect(text(q.closest('label'))).toContain('Search');
+    const card = p.querySelector('[data-products] article.product')!;
+    const brand = text(card.querySelector('.bb')).toLowerCase();
+    const name = text(card.querySelector('h3')).toLowerCase();
+    expect(card.getAttribute('data-search')).toBe(`${brand} ${name}`);
+  });
+  it('the no-results message points people to the store', () => {
+    expect(text(p.querySelector('[data-empty]'))).toMatch(/ask us in store/i);
+  });
   it('says to call ahead', () => {
     expect(text(p.querySelector('main'))).toContain('Selection varies by store, so call ahead to check.');
   });

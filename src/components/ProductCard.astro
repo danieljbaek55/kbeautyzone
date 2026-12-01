@@ -9,7 +9,7 @@ const img = productImage(product.image);
 const brand = brands.find((b) => b.id === product.brand)?.name ?? product.brand;
 const where = stores.length === allStores ? 'All stores' : stores.map((s) => s.city).join(' · ');
 ---
-<article class="product" data-category={product.category} data-brand={product.brand}>
+<article class="product" data-category={product.category} data-brand={product.brand} data-search={`${brand} ${product.name}`.toLowerCase()}>
   <div class="img">{img && <Image src={img} alt={`${brand} ${product.name}`} widths={[240, 480]} sizes="(max-width: 760px) 45vw, 22vw" loading="lazy" />}</div>
   <p class="bb">{brand}</p>
   <h3>{product.name}</h3>
