@@ -14,6 +14,7 @@ Everything editable is JSON in `src/data/`. A typo fails the build (and the test
 | A holiday closure or short day | `overrides` in that store: `{ "date": "2026-12-25", "hours": null, "note": "Christmas" }` or `"hours": { "open": "10:00", "close": "17:00" }` |
 | Which brands a counter carries | `src/data/brands.json` (each brand belongs to one counter group) |
 | Store photos | drop a real photo in `src/assets/photos/` and add it to that store's `photos` with alt text. **Only real photos of the real counter.** |
+| Instagram/TikTok posts on the home page | `src/data/social.json` (`url`, `handle`, `caption`, and the `product` id it features). The player loads only when a visitor presses Play. |
 | Staff picks (The Edit) | set `"featured": true` (and optionally `"note"`) on products in `src/data/products.json` |
 
 Then:
