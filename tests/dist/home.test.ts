@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest';
+import { BASE, loadPage, text } from './helpers';
+import { featuredProducts, stores } from '../../src/lib/data';
+
+const home = loadPage('/');
+const main = home.querySelector('main')!;
+const AI = /(Fairfax1|Fairfax2|Ellicott1|Ellicott2|Fredrick|Centreville\.png|ChatGPT|BannerImage|Logo\.png)/i;
+
+describe('home hero', () => {
+  it('has the Korean kicker, headline and store CTA', () => {
+    const hero = main.querySelector('.hero')!;
+    expect(text(hero)).toContain('아름다움을 가까이');
+    expect(text(hero.querySelector('h1'))).toBe('Korean beauty, in person.');
+    expect(hero.querySelector(`a[href="${BASE}stores/"]`)).not.toBeNull();
+  });
+  it('uses the real Fairfax counter photo', () => {
+    expect(main.querySelector('.hero img')!.getAttribute('src')).toMatch(/fairfax-aritaum-counter/);
+  });
+});
+
+describe('home store strip', () => {
+  const cards = main.querySelectorAll('[data-store-list] > [data-store]');
+  it('shows the four stores in order', () => {
+    expect(cards.map((c) => c.getAttribute('data-store'))).toEqual(['fairfax', 'centreville', 'ellicott-city', 'frederick']);
+  });
+  it('each has Directions to Maps in a new tab and a no-JS hours fallback', () => {
+    for (const [i, c] of cards.entries()) {
+      const a = c.querySelector('a.directions')!;
+      expect(a.getAttribute('href')).toBe(stores[i].mapsUrl);
+      expect(a.getAttribute('target')).toBe('_blank');
+      expect(a.getAttribute('rel')).toContain('noopener');
+      expect(text(c.querySelector('[data-status]'))).toBe('Daily 10 AM – 7:30 PM');
+    }
+  });
+  it('Frederick dials directly; Fairfax offers three counters', () => {
+    expect(main.querySelector('[data-store="frederick"] a[href="tel:+12408314957"]')).not.toBeNull();
+    expect(main.querySelectorAll('[data-store="fairfax"] details.call a[href^="tel:"]').length).toBe(3);
+  });
+  it('Centreville says "Inside H Mart" without a wrong location', () => {
+    expect(text(main.querySelector('[data-store="centreville"]'))).toContain('Inside H Mart');
+    expect(text(main.querySelector('[data-store="centreville"]'))).not.toContain('food court');
+  });
+});
+
+describe('rest of home', () => {
+  it('never shows an AI-generated image', () => {
+    for (const img of home.querySelectorAll('img')) expect(img.getAttribute('src') ?? '').not.toMatch(AI);
+  });
+  it('brand row sets brand names in type', () => {
+    const row = text(main.querySelector('.brand-row'));
+    expect(row).toContain('Sulwhasoo');
+    expect(row).toContain('Clé de Peau');
+    expect(main.querySelectorAll('.brand-row img').length).toBe(0);
+  });
+  it('The Edit row only when something is featured', () => {
+    expect(main.querySelector('.edit-row') !== null).toBe(featuredProducts.length > 0);
+  });
+  it('has the Our Story teaser linking to /about/', () => {
+    expect(main.querySelector(`.story a[href="${BASE}about/"]`)).not.toBeNull();
+  });
+});

@@ -1,0 +1,81 @@
+import { describe, expect, it } from 'vitest';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { DIST, loadPage, text } from './helpers';
+import sources from '../../scripts/products/sources.json';
+import { featuredProducts } from '../../src/lib/data';
+
+function allHtml(dir = DIST): string[] {
+  return readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? allHtml(p) : p.endsWith('.html') ? [p] : [];
+  });
+}
+
+describe('store pages', () => {
+  const ff = loadPage('/stores/fairfax/');
+  it('Fairfax has JSON-LD, title, three counters and brands', () => {
+    const ld = JSON.parse(ff.querySelector('script[type="application/ld+json"]')!.textContent);
+    expect(ld.name).toBe('K-Beauty Zone Fairfax');
+    expect(text(ff.querySelector('title'))).toBe('K-Beauty Zone Fairfax · Aritaum & Nature Collection inside H Mart');
+    expect(ff.querySelectorAll('main a[href^="tel:"]').length).toBeGreaterThanOrEqual(3);
+    expect(text(ff.querySelector('main'))).toContain('Sulwhasoo');
+    expect(ff.querySelectorAll('main img').length).toBeGreaterThanOrEqual(1);
+  });
+  it('Centreville says "Inside H Mart" and uses the type card, not a photo', () => {
+    const c = loadPage('/stores/centreville/');
+    expect(text(c.querySelector('main'))).toContain('Inside H Mart');
+    expect(c.querySelector('main .typecard')).not.toBeNull();
+    expect(c.querySelectorAll('main img').length).toBe(0);
+    expect(text(c.querySelector('main'))).toContain('Clé de Peau');
+  });
+  it('stores index lists all four with use-my-location', () => {
+    const s = loadPage('/stores/');
+    expect(s.querySelectorAll('[data-store-list] > [data-store]').length).toBe(4);
+    expect(s.querySelector('[data-use-location]')).not.toBeNull();
+  });
+});
+
+describe('products page', () => {
+  const p = loadPage('/products/');
+  it('says to call ahead', () => {
+    expect(text(p.querySelector('main'))).toContain('Selection varies by store — call ahead to check.');
+  });
+  it('has category and brand filters', () => {
+    expect(p.querySelector('select[name="category"]')).not.toBeNull();
+    expect(p.querySelector('select[name="brand"]')).not.toBeNull();
+  });
+});
+
+describe('brands, edit, about, 404', () => {
+  it('brands page groups by the five counters', () => {
+    const b = loadPage('/brands/');
+    expect(b.querySelectorAll('main section h2').map((h) => text(h))).toEqual(['Aritaum', 'Nature Collection', 'Shiseido', 'Clé de Peau Beauté', 'K-Beauty Zone Collection']);
+  });
+  it('edit page lists featured products (or a placeholder)', () => {
+    const e = loadPage('/edit/');
+    expect(e.querySelectorAll('main article.product').length).toBe(featuredProducts.length);
+  });
+  it('about page says family-owned', () => {
+    expect(text(loadPage('/about/').querySelector('main')).toLowerCase()).toContain('family-owned');
+  });
+  it('404 page exists', () => {
+    expect(text(loadPage('/404.html').querySelector('main'))).toContain('Find a store');
+  });
+});
+
+describe('site-wide guardrails', () => {
+  const hosts = (sources as { kind: string; base?: string; urls?: string[] }[]).flatMap((s) =>
+    s.base ? [new URL(s.base).hostname] : (s.urls ?? []).map((u) => new URL(u).hostname),
+  );
+  for (const file of allHtml()) {
+    const html = readFileSync(file, 'utf8');
+    const rel = file.slice(DIST.length);
+    it(`${rel}: no links to brand stores, no prices, no buy buttons`, () => {
+      for (const h of new Set(hosts)) expect(html).not.toMatch(new RegExp(`href="https?://${h.replace(/\./g, '\\.')}`));
+      const visibleText = text(loadPage(rel));
+      expect(visibleText).not.toMatch(/\$\s?\d/);
+      expect(visibleText).not.toMatch(/\b(add to cart|buy now|checkout)\b/i);
+    });
+  }
+});
