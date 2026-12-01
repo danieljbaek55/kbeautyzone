@@ -1,0 +1,157 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+  .v2 { --ivory:#f7f2ea; --paper:#fffdf9; --ink:#2b2620; --muted:#6b5f50; --gold:#9a7b4f; --rule:#cbbba3; --deep:#3b2b22; --accent:#8c2f2f;
+        font-family: Pretendard, system-ui, sans-serif; color:var(--ink); background:var(--ivory); font-size:14px; line-height:1.45 }
+  .v2 * { box-sizing:border-box }
+  .serif { font-family:'Cormorant Garamond', serif }
+  .kr { font-family:'Noto Serif KR', serif; color:var(--gold); letter-spacing:.3em }
+  .bottle { width:34px; height:64px; border-radius:8px 8px 6px 6px; position:relative; margin:0 auto }
+  .bottle::before { content:""; position:absolute; top:-12px; left:9px; width:16px; height:14px; border-radius:3px; background:inherit; filter:brightness(.7) }
+  .jar { width:58px; height:38px; border-radius:10px; margin:26px auto 0; position:relative }
+  .jar::before { content:""; position:absolute; top:-10px; left:-3px; right:-3px; height:12px; border-radius:6px; background:inherit; filter:brightness(.75) }
+  .tube { width:26px; height:74px; border-radius:4px 4px 12px 12px; margin:0 auto; position:relative }
+  .tube::before { content:""; position:absolute; bottom:-10px; left:5px; width:16px; height:12px; border-radius:3px; background:inherit; filter:brightness(.7) }
+
+  /* desktop */
+  .d nav { display:flex; align-items:center; justify-content:space-between; padding:18px 36px; border-bottom:1px solid var(--rule) }
+  .d .logo { font-size:22px; letter-spacing:.1em; font-weight:500 }
+  .d .logo small { font-family:'Noto Serif KR', serif; font-size:10px; color:var(--gold); letter-spacing:.35em; margin-left:10px }
+  .d nav ul { display:flex; gap:28px; list-style:none; margin:0; padding:0; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted) }
+  .d .hero { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--rule) }
+  .d .hero .l { padding:38px 36px; display:flex; flex-direction:column; justify-content:space-between; gap:24px }
+  .d .hero h1 { font-size:58px; line-height:.95; margin:10px 0 0; font-weight:500 }
+  .d .hero h1 em { color:var(--accent) }
+  .d .hero .sub { font-size:13px; color:var(--muted); max-width:340px; margin-top:16px }
+  .d .btn { display:inline-block; background:var(--ink); color:var(--ivory); padding:13px 22px; font-size:11px; letter-spacing:.18em; text-transform:uppercase }
+  .d .hero .r { background:linear-gradient(160deg,#4a362a,var(--deep)); position:relative; min-height:270px; display:flex; align-items:center; justify-content:center; gap:26px }
+  .d .hero .r .cap { position:absolute; bottom:16px; left:20px; right:20px; color:#e9dcc6; font-size:10px; letter-spacing:.2em; text-transform:uppercase; display:flex; justify-content:space-between }
+  .d .stores { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--rule) }
+  .d .stores > div { padding:22px 22px 20px; border-right:1px solid var(--rule) }
+  .d .stores > div:last-child { border-right:none }
+  .d .stores .k { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold) }
+  .d .stores h4 { font-size:28px; margin:4px 0 8px; font-weight:500; line-height:1 }
+  .d .stores p { margin:0; font-size:12px; color:var(--muted) }
+  .d .stores .open { color:#4f7a3a; font-weight:600; font-size:11px; margin-top:8px }
+  .d .stores .acts { margin-top:12px; display:flex; gap:16px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:600 }
+  .d .stores .acts span { border-bottom:1px solid var(--ink); padding-bottom:1px }
+  .d .brands { display:flex; justify-content:space-around; align-items:center; padding:16px 36px; border-bottom:1px solid var(--rule); font-size:17px; color:var(--muted); letter-spacing:.06em }
+  .d .sect { padding:26px 36px 32px }
+  .d .hd { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:16px }
+  .d .hd h2 { font-size:30px; font-weight:500; margin:0 }
+  .d .hd h2 .kr { font-size:11px; margin-left:12px }
+  .d .hd a { font-size:11px; letter-spacing:.16em; text-transform:uppercase; border-bottom:1px solid var(--ink) }
+  .d .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:16px }
+  .prod .img { background:#ece2d2; height:140px; display:flex; align-items:center; justify-content:center }
+  .prod .bb { font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-top:10px; font-weight:600 }
+  .prod .n { font-family:'Cormorant Garamond', serif; font-size:17px; line-height:1.15 }
+  .prod .where { font-size:11px; color:var(--muted); margin-top:3px }
+
+  /* mobile */
+  .m-wrap { display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap }
+  .phone { width:340px; border:10px solid #1d1a17; border-radius:36px; overflow:hidden; flex-shrink:0 }
+  .m nav { display:flex; justify-content:space-between; align-items:center; padding:14px 18px; border-bottom:1px solid var(--rule) }
+  .m .logo { font-size:18px; letter-spacing:.1em; font-weight:500 }
+  .m .burger { width:18px; height:10px; border-top:1.5px solid var(--ink); border-bottom:1.5px solid var(--ink) }
+  .m .hero { padding:22px 18px 20px; border-bottom:1px solid var(--rule) }
+  .m .hero h1 { font-size:40px; line-height:.95; margin:8px 0 10px; font-weight:500 }
+  .m .hero h1 em { color:var(--accent) }
+  .m .hero p { font-size:12.5px; color:var(--muted); margin:0 0 14px }
+  .m .btn { display:block; text-align:center; background:var(--ink); color:var(--ivory); padding:13px; font-size:11px; letter-spacing:.18em; text-transform:uppercase }
+  .m .lbl { padding:14px 18px 6px; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold) }
+  .m .st { padding:14px 18px; border-top:1px solid var(--rule); display:grid; grid-template-columns:1fr auto; gap:4px 10px; align-items:center }
+  .m .st h4 { font-size:24px; margin:0; font-weight:500; line-height:1 }
+  .m .st p { margin:0; font-size:11.5px; color:var(--muted); grid-column:1 }
+  .m .st .bt { grid-column:2; grid-row:1 / span 3; display:flex; flex-direction:column; gap:6px }
+  .m .st .bt span { border:1px solid var(--ink); font-size:10px; letter-spacing:.12em; text-transform:uppercase; padding:7px 10px; text-align:center }
+  .m .st .bt span.f { background:var(--ink); color:var(--ivory) }
+  .m .picks { display:flex; gap:12px; overflow:hidden; padding:6px 18px 22px }
+  .m .picks .prod { width:130px; flex-shrink:0 }
+  .m .picks .img { height:110px }
+  .notes { flex:1; min-width:240px; font-size:.92rem; color:var(--text-secondary) }
+  .notes li { margin-bottom:.5rem }
+</style>
+
+<h2>v2: Heritage branding (C) on Editorial structure (B)</h2>
+<p class="subtitle">Ivory, gold and serif type with Korean lettering, laid out in B's hard-ruled grid: a split hero, a four-store strip and a picks row. B's black and pink become deep brown and Whoo-red. A phone view is below the desktop, since most people will find the site from a "K-beauty near me" search on their phone.</p>
+
+<div class="mockup">
+  <div class="mockup-header">Desktop homepage</div>
+  <div class="v2 d">
+    <nav>
+      <div class="logo serif">K·BEAUTY ZONE<small>케이뷰티존</small></div>
+      <ul><li>Stores</li><li>Brands</li><li>The Edit</li><li>Our Story</li></ul>
+      <ul><li>VA · MD</li></ul>
+    </nav>
+    <div class="hero">
+      <div class="l">
+        <div>
+          <div class="kr" style="font-size:12px">아름다움을 가까이</div>
+          <h1 class="serif">Korean beauty,<br><em>in person.</em></h1>
+          <div class="sub">Authorized Aritaum, Nature Collection &amp; Shiseido counters inside four H Mart stores across Virginia and Maryland. Family-owned.</div>
+        </div>
+        <div><span class="btn">Find your store →</span></div>
+      </div>
+      <div class="r">
+        <div class="bottle" style="background:#c9a06a;height:92px;width:40px"></div>
+        <div class="jar" style="background:var(--accent)"></div>
+        <div class="tube" style="background:#f4ede1;height:96px"></div>
+        <div class="cap"><span>Now in store · Sulwhasoo · The History of Whoo · Clé de Peau</span><span>1 / 3</span></div>
+      </div>
+    </div>
+    <div class="stores">
+      <div><div class="k">Virginia</div><h4 class="serif">Fairfax</h4><p>Inside H Mart, by the food court<br>10780 Fairfax Blvd</p><div class="open">● Open · until 8 PM</div><div class="acts"><span>Directions</span><span>Call</span></div></div>
+      <div><div class="k">Virginia</div><h4 class="serif">Centreville</h4><p>Inside H Mart<br>13818 Braddock Rd</p><div class="open">● Open · until 8 PM</div><div class="acts"><span>Directions</span><span>Call</span></div></div>
+      <div><div class="k">Maryland</div><h4 class="serif">Ellicott City</h4><p>Inside H Mart, by the pharmacy<br>3301 N Ridge Rd</p><div class="open">● Open · until 8 PM</div><div class="acts"><span>Directions</span><span>Call</span></div></div>
+      <div><div class="k">Maryland</div><h4 class="serif">Frederick</h4><p>Inside H Mart, by the food court<br>1063 W Patrick St</p><div class="open">● Open · until 8 PM</div><div class="acts"><span>Directions</span><span>Call</span></div></div>
+    </div>
+    <div class="brands serif">
+      <span>ARITAUM</span><span>Sulwhasoo</span><span>THE HISTORY OF WHOO</span><span>LANEIGE</span><span>SHISEIDO</span><span>Clé de Peau</span><span>Beauty of Joseon</span>
+    </div>
+    <div class="sect">
+      <div class="hd"><h2 class="serif">The Edit<span class="kr">추천</span></h2><a>View all</a></div>
+      <div class="grid4">
+        <div class="prod"><div class="img"><div class="bottle" style="background:#b8894a"></div></div><div class="bb">Sulwhasoo</div><div class="n">First Care Activating Serum</div><div class="where">Fairfax · Ellicott City</div></div>
+        <div class="prod"><div class="img"><div class="jar" style="background:#8c2f2f"></div></div><div class="bb">The History of Whoo</div><div class="n">Bichup Moisture Cream</div><div class="where">All stores</div></div>
+        <div class="prod"><div class="img"><div class="bottle" style="background:#c0392b"></div></div><div class="bb">Shiseido</div><div class="n">Ultimune Power Infusing Concentrate</div><div class="where">Fairfax · Centreville</div></div>
+        <div class="prod"><div class="img"><div class="tube" style="background:#efe3cc"></div></div><div class="bb">Beauty of Joseon</div><div class="n">Relief Sun SPF 50+</div><div class="where">All stores</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="m-wrap" style="margin-top:2rem">
+  <div class="phone">
+    <div class="v2 m">
+      <nav><div class="logo serif">K·BEAUTY ZONE</div><div class="burger"></div></nav>
+      <div class="hero">
+        <div class="kr" style="font-size:10px">아름다움을 가까이</div>
+        <h1 class="serif">Korean beauty,<br><em>in person.</em></h1>
+        <p>Authorized counters inside four H Mart stores in VA &amp; MD.</p>
+        <span class="btn">📍 Use my location</span>
+      </div>
+      <div class="lbl">Our stores · Open daily 9:30–8</div>
+      <div class="st"><h4 class="serif">Fairfax, VA</h4><p>H Mart · by the food court</p><p style="color:#4f7a3a;font-weight:600">● Open until 8 PM</p><div class="bt"><span class="f">Directions</span><span>Call</span></div></div>
+      <div class="st"><h4 class="serif">Centreville, VA</h4><p>H Mart</p><p style="color:#4f7a3a;font-weight:600">● Open until 8 PM</p><div class="bt"><span class="f">Directions</span><span>Call</span></div></div>
+      <div class="st"><h4 class="serif">Ellicott City, MD</h4><p>H Mart · by the pharmacy</p><p style="color:#4f7a3a;font-weight:600">● Open until 8 PM</p><div class="bt"><span class="f">Directions</span><span>Call</span></div></div>
+      <div class="st"><h4 class="serif">Frederick, MD</h4><p>H Mart · by the food court</p><p style="color:#4f7a3a;font-weight:600">● Open until 8 PM</p><div class="bt"><span class="f">Directions</span><span>Call</span></div></div>
+      <div class="lbl" style="border-top:1px solid var(--rule);padding-top:16px">The Edit · 추천</div>
+      <div class="picks">
+        <div class="prod"><div class="img"><div class="bottle" style="background:#b8894a"></div></div><div class="bb">Sulwhasoo</div><div class="n">First Care Serum</div></div>
+        <div class="prod"><div class="img"><div class="jar" style="background:#8c2f2f"></div></div><div class="bb">Whoo</div><div class="n">Bichup Cream</div></div>
+        <div class="prod"><div class="img"><div class="tube" style="background:#efe3cc"></div></div><div class="bb">BoJ</div><div class="n">Relief Sun</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes">
+    <h3>What changed from A/B/C</h3>
+    <ul>
+      <li><b>From B:</b> ruled grid, split hero with a dark image panel, four stores in one strip, and "The Edit" picks row with "View all".</li>
+      <li><b>From C:</b> ivory paper background, serif headings (Cormorant), gold labels, and Korean lettering (케이뷰티존, 아름다움을 가까이, 추천).</li>
+      <li><b>New:</b> each store has a live "Open until 8 PM" note and Directions and Call links (on a phone, Call dials the store). There's also a brand wordmark row under the stores.</li>
+      <li><b>On phones,</b> the stores come straight after the hero, and "Use my location" puts the nearest store first.</li>
+      <li>The dark hero panel is where real product or storefront photos would rotate.</li>
+    </ul>
+  </div>
+</div>
