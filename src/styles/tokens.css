@@ -1,0 +1,18 @@
+:root {
+  --ivory: #f7f2ea;
+  --paper: #fffdf9;
+  --ink: #2b2620;
+  --muted: #6b5f50;
+  --gold: #9a7b4f;
+  --rule: #cbbba3;
+  --deep: #3b2b22;
+  --accent: #8c2f2f;
+  --open: #4f7a3a;
+
+  --font-display: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
+  --font-body: 'Pretendard Variable', Pretendard, -apple-system, system-ui, sans-serif;
+  --font-kr: 'Noto Serif KR', serif;
+
+  --pad: clamp(18px, 3vw, 36px);
+  --max: 1280px;
+}
