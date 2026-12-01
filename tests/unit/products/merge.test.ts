@@ -56,4 +56,28 @@ describe('mergeCatalog', () => {
     const { products } = mergeCatalog({ existing: [prod('ghost', 'x')], scraped: new Map(), manual: [], exclusions: [], brands });
     expect(products).toEqual([]);
   });
+  it('keeps a featured pick (or one with a note/store override) that fell off the bestseller list', () => {
+    const existing = [prod('cosrx', 'old-fave', { featured: true }), prod('cosrx', 'noted', { note: 'Ask for a sample' }), prod('cosrx', 'plain')];
+    const { products } = mergeCatalog({ existing, scraped: new Map([['cosrx', [cand('cosrx', 'new-one')]]]), manual: [], exclusions: [], brands });
+    expect(products.map((p) => p.id).sort()).toEqual(['cosrx--new-one', 'cosrx--noted', 'cosrx--old-fave']);
+  });
+  it('an excluded featured product is still removed', () => {
+    const existing = [prod('cosrx', 'old-fave', { featured: true })];
+    const { products } = mergeCatalog({ existing, scraped: new Map([['cosrx', [cand('cosrx', 'x')]]]), manual: [], exclusions: ['cosrx--old-fave'], brands });
+    expect(products.map((p) => p.id)).toEqual(['cosrx--x']);
+  });
+  it('a brand that returns zero products keeps its old ones and is reported as failed', () => {
+    const existing = [prod('anua', 'heartleaf-toner')];
+    const { products, report } = mergeCatalog({ existing, scraped: new Map([['anua', []]]), manual: [], exclusions: [], brands });
+    expect(products.map((p) => p.id)).toEqual(['anua--heartleaf-toner']);
+    expect(report.anua.failed).toBe(true);
+  });
+  it('keeps products whose own page failed this run', () => {
+    const existing = [prod('cosrx', 'a'), prod('cosrx', 'b')];
+    const { products } = mergeCatalog({
+      existing, scraped: new Map([['cosrx', [cand('cosrx', 'a')]]]), manual: [], exclusions: [], brands,
+      failedUrls: ['https://cosrx.com/products/b'],
+    });
+    expect(products.map((p) => p.id).sort()).toEqual(['cosrx--a', 'cosrx--b']);
+  });
 });

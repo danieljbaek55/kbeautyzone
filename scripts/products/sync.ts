@@ -32,6 +32,7 @@ const manual = readJson<Product[]>(join(DATA, 'products.manual.json'));
 const scraped = new Map<string, Candidate[] | Error>();
 const imageUrls = new Map<string, string>();
 const notes: string[] = [];
+const failedUrls: string[] = [];
 
 for (const src of sources) {
   const brand = brands.find((b) => b.id === src.brand);
@@ -50,7 +51,8 @@ for (const src of sources) {
           const name = cleanTitle(raw.title, brand.name);
           cands.push({ ...raw, name, category: categorize(name, raw.productType) });
         } catch (e) {
-          notes.push(`${brand.name}: ${(e as Error).message}`);
+          failedUrls.push(url);
+          notes.push(`${brand.name}: ${(e as Error).message} — keeping any existing product for it`);
         }
         await sleep(400);
       }
@@ -66,7 +68,7 @@ for (const src of sources) {
   await sleep(400);
 }
 
-let { products, report } = mergeCatalog({ existing, scraped, manual, exclusions, brands });
+let { products, report } = mergeCatalog({ existing, scraped, manual, exclusions, brands, failedUrls });
 const toDownload = products.filter((p) => !existsSync(join(IMAGES, p.image)) && imageUrls.has(p.id));
 const missing = products.filter((p) => !existsSync(join(IMAGES, p.image)) && !imageUrls.has(p.id));
 
@@ -91,7 +93,9 @@ for (const p of toDownload) {
   }
   await sleep(150);
 }
-products = products.filter((p) => !failedImages.has(p.id) && existsSync(join(IMAGES, p.image)));
+const noImage = products.filter((p) => failedImages.has(p.id) || !existsSync(join(IMAGES, p.image)));
+for (const p of noImage) console.log(`  ⚠ left out (no photo at src/assets/products/${p.image}): ${p.id}`);
+products = products.filter((p) => !noImage.includes(p));
 
 const brandOrder = new Map(brands.map((b, i) => [b.id, i]));
 products.sort((a, b) =>
