@@ -12,7 +12,7 @@ const html = `
   <article data-category="serum" data-brand="cosrx" id="p2"></article>
   <article data-category="serum" data-brand="anua" id="p3"></article>
 </div>
-<p data-empty hidden>Nothing here yet — ask us in store.</p>`;
+<p data-empty hidden>Nothing here yet. Ask us in store.</p>`;
 const visible = () => [...document.querySelectorAll<HTMLElement>('[data-products] article')].filter((a) => !a.hidden).map((a) => a.id);
 const select = (name: string, value: string) => {
   const s = document.querySelector<HTMLSelectElement>(`select[name="${name}"]`)!;

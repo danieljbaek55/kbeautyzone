@@ -8,10 +8,10 @@ import { CATEGORIES, CATEGORY_LABELS } from '../lib/schemas';
 const cats = CATEGORIES.filter((c) => products.some((p) => p.category === c));
 const brandIds = new Set(products.map((p) => p.brand));
 ---
-<Base title="Products · K-Beauty Zone" description="Browse the Korean skincare and makeup we carry — Sulwhasoo, Laneige, Shiseido, COSRX, Beauty of Joseon and more. Visit us inside H Mart.">
+<Base title="Products · K-Beauty Zone" description="Browse the Korean skincare and makeup we carry: Sulwhasoo, Laneige, Shiseido, COSRX, Beauty of Joseon and more. Visit us inside H Mart.">
   <main>
     <PageHead title="Products" kr="제품" label="What you'll find in store">
-      <p class="sub">Selection varies by store — call ahead to check. No online orders; prices in store.</p>
+      <p class="sub">Selection varies by store, so call ahead to check. No online orders. Prices in store.</p>
     </PageHead>
     <div class="wrap body">
       <form class="filters" data-filters>
@@ -32,7 +32,7 @@ const brandIds = new Set(products.map((p) => p.brand));
       <div class="grid" data-products>
         {products.map((p) => <ProductCard product={p} stores={storesForProduct(p, brands, stores)} allStores={stores.length} />)}
       </div>
-      <p class="empty" data-empty hidden={products.length > 0}>{products.length ? 'Nothing here yet — ask us in store.' : 'Our product showcase is coming soon — visit us in store.'}</p>
+      <p class="empty" data-empty hidden={products.length > 0}>{products.length ? 'Nothing here yet. Ask us in store.' : 'Our product showcase is coming soon. Visit us in store.'}</p>
     </div>
   </main>
 </Base>
@@ -41,14 +41,14 @@ const brandIds = new Set(products.map((p) => p.brand));
   initProductFilter(document);
 </script>
 <style>
-  .body { padding: 24px var(--pad) 40px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; margin-bottom: 24px; }
-  label { display: flex; flex-direction: column; gap: 6px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-text); font-weight: 600; }
-  select { font: inherit; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); padding: 9px 12px; min-width: 200px; border-radius: 0; }
-  .count { margin-left: auto; font-size: 12px; color: var(--muted); }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 18px; }
+  .body { padding: var(--sp-4) var(--pad) var(--sp-6); }
+  .filters { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; margin-bottom: var(--sp-4); }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--gold-text); font-weight: 600; }
+  select { font: inherit; font-size: var(--fs-body); letter-spacing: 0; text-transform: none; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); padding: 9px 12px; min-width: 200px; border-radius: 0; }
+  .count { margin-left: auto; font-size: var(--fs-small); color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-5) var(--sp-3); }
   .grid > :global([hidden]) { display: none; }
-  .empty { color: var(--muted); font-family: var(--font-display); font-size: 22px; }
+  .empty { color: var(--muted); font-family: var(--font-display); font-size: var(--fs-heading); }
   @media (max-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 620px) { .grid { grid-template-columns: repeat(2, 1fr); } select { min-width: 0; width: 100%; } label { flex: 1; } .count { margin-left: 0; } }
 </style>

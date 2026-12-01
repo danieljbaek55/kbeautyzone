@@ -1,6 +1,6 @@
 import { sortByDistance } from '../lib/distance';
 
-const NOTE = "Couldn't get your location — showing all stores.";
+const NOTE = "Couldn't get your location, so all stores are shown.";
 const miles = (m: number) => (m < 1 ? '<1 mi' : `~${Math.round(m)} mi`);
 
 /** On click, ask for location (only then) and reorder the store list nearest-first. */

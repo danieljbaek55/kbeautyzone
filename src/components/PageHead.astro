@@ -10,8 +10,8 @@ const { title, kr, label } = Astro.props;
   </div>
 </div>
 <style>
-  .inner { padding: 36px var(--pad) 28px; }
-  h1 { font-size: clamp(38px, 5vw, 56px); margin-top: 6px; }
-  .kr { font-size: 12px; margin-left: 14px; vertical-align: middle; }
-  .inner :global(p.sub) { color: var(--muted); max-width: 620px; margin: 12px 0 0; }
+  .inner { padding: var(--sp-5) var(--pad) var(--sp-4); }
+  h1 { font-size: var(--fs-display); margin-top: var(--sp-2); }
+  .kr { font-size: var(--fs-small); margin-left: 14px; vertical-align: middle; }
+  .inner :global(p.sub) { color: var(--muted); max-width: 620px; margin: var(--sp-3) 0 0; }
 </style>

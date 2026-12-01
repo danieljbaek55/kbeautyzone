@@ -9,9 +9,20 @@ describe('header', () => {
     expect(text(home.querySelector('header .wordmark'))).toContain('K·BEAUTY ZONE');
     expect(text(home.querySelector('header .wordmark'))).toContain('케이뷰티존');
   });
-  it('nav order is Stores · Products · Brands · The Edit · Our Story (hiding empty sections)', () => {
-    const expected = ['Stores', ...(products.length ? ['Products'] : []), 'Brands', ...(featuredProducts.length ? ['The Edit'] : []), 'Our Story'];
+  it('nav order is Home · Stores · Products · Brands · The Edit · Our Story (hiding empty sections)', () => {
+    const expected = ['Home', 'Stores', ...(products.length ? ['Products'] : []), 'Brands', ...(featuredProducts.length ? ['The Edit'] : []), 'Our Story'];
     expect(home.querySelectorAll('header nav a').map((a) => text(a))).toEqual(expected);
+  });
+});
+
+describe('header details', () => {
+  it('Home is marked current only on the home page', () => {
+    expect(home.querySelector('header nav a[aria-current="page"]')!.textContent.trim()).toBe('Home');
+    const stores = loadPage('/stores/');
+    expect(stores.querySelector('header nav a[aria-current="page"]')!.textContent.trim()).toBe('Stores');
+  });
+  it('no "VA · MD" region tag in the header', () => {
+    expect(text(home.querySelector('header'))).not.toContain('VA · MD');
   });
 });
 

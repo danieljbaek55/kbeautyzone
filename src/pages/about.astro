@@ -9,7 +9,7 @@ import { url } from '../lib/url';
 const pillars = [
   {
     n: '01', kr: '정품', title: 'Authorized dealer',
-    body: 'We are authorized dealers of Aritaum and Nature Collection, so everything on our shelves is authentic — straight from official brand partners.',
+    body: 'We are authorized dealers of Aritaum and Nature Collection, so everything on our shelves is authentic and comes straight from official brand partners.',
     link: { href: '/brands/', label: 'See our brands' },
   },
   {
@@ -19,7 +19,7 @@ const pillars = [
   },
   {
     n: '03', kr: '우리 동네', title: 'Local & personal',
-    body: "We're a local, community-focused family business. Come in, try a texture, ask what works for your skin. We don't sell online — we'd rather meet you.",
+    body: "We're a local, community-focused family business. Come in, try a texture, ask what works for your skin. We don't sell online. We'd rather meet you.",
     link: { href: '/products/', label: 'Browse products' },
   },
 ];
@@ -27,11 +27,12 @@ const states = [...new Set(stores.map((s) => s.state))].join(' & ');
 ---
 <Base title="Our Story · K-Beauty Zone" description="K-Beauty Zone is a family-owned Korean beauty retailer with authorized counters inside H Mart in Virginia and Maryland.">
   <main>
-    <section class="intro rule-b">
+    <div class="rule-b">
+    <section class="intro">
       <div class="copy">
         <p class="label">Our story · <span class="kr" lang="ko">우리 이야기</span></p>
-        <h1>Family-<br />owned<span class="dot">.</span></h1>
-        <p class="lede">A family business proudly serving Virginia and Maryland — authentic Korean beauty, right inside H Mart.</p>
+        <h1>Family-owned<span class="dot">.</span></h1>
+        <p class="lede">A family business proudly serving Virginia and Maryland, with authentic Korean beauty right inside H Mart.</p>
         <dl class="facts">
           <div><dt>{stores.length}</dt><dd>H Mart counters</dd></div>
           <div><dt>{new Set(stores.map((s) => s.state)).size}</dt><dd>States · {states}</dd></div>
@@ -44,6 +45,7 @@ const states = [...new Set(stores.map((s) => s.state))].join(' & ');
         <figcaption>Our team at the Aritaum counter, H Mart Fairfax</figcaption>
       </figure>
     </section>
+    </div>
 
     <section class="pillars wrap" aria-label="What we stand for">
       {pillars.map((p) => (
@@ -63,43 +65,44 @@ const states = [...new Set(stores.map((s) => s.state))].join(' & ');
   </main>
 </Base>
 <style>
-  .intro { display: grid; grid-template-columns: 1.05fr 1fr; max-width: var(--max); margin: 0 auto; }
-  .copy { padding: 44px var(--pad) 36px; display: flex; flex-direction: column; }
-  .kr { font-size: 10px; }
-  h1 { font-size: clamp(76px, 11vw, 156px); line-height: .84; letter-spacing: -.02em; margin: 18px 0 0; font-weight: 500; }
+  .intro { display: grid; grid-template-columns: 1.05fr 1fr; max-width: var(--max); margin: 0 auto; min-height: clamp(540px, 74vh, 800px); }
+  .copy { padding: var(--sp-5) var(--pad) var(--sp-4); display: flex; flex-direction: column; }
+  .kr { font-size: var(--fs-label); }
+  h1 { margin: 16px 0 0; }
   .dot { color: var(--accent); }
-  .lede { font-family: var(--font-display); font-size: clamp(21px, 2.2vw, 27px); line-height: 1.25; max-width: 460px; margin: 26px 0 0; }
-  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0; margin: auto 0 0; padding-top: 34px; }
+  .lede { font-family: var(--font-display); font-size: var(--fs-heading); line-height: 1.35; max-width: 460px; margin: var(--sp-3) 0 0; }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0; margin: auto 0 0; padding-top: var(--sp-5); }
   .facts div { padding: 0 26px; border-left: 1px solid var(--rule); }
   .facts div:first-child { padding-left: 0; border-left: 0; }
-  .facts dt { font-family: var(--font-display); font-size: 34px; line-height: 1; }
-  .facts dd { margin: 6px 0 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .media { margin: 0; position: relative; background: var(--deep); min-height: 460px; }
+  .facts dt { font-family: var(--font-display); font-size: var(--fs-title); line-height: 1; }
+  .facts dd { margin: 6px 0 0; font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--muted); }
+  .media { margin: 0; position: relative; background: var(--deep); min-height: 100%; }
   .media :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 14px; color: #f1e7d6; font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+  figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 14px; color: #f1e7d6; font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase;
                background: linear-gradient(transparent, rgb(30 22 17 / .75)); }
 
-  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 40px var(--pad); }
-  .pillar { background: var(--paper); border: 1px solid var(--rule); padding: 28px 26px 26px; display: flex; flex-direction: column; gap: 12px;
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); padding: var(--sp-6) var(--pad) var(--sp-5); }
+  .pillar { background: var(--paper); border: 1px solid var(--rule); padding: 36px 32px 32px; display: flex; flex-direction: column; gap: var(--sp-2);
             transition: transform .25s ease, box-shadow .25s ease; }
   .pillar:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgb(43 38 32 / .08); }
   .top { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
-  .n { font-family: var(--font-display); font-size: 44px; line-height: 1; color: var(--gold); }
-  .pillar h2 { font-size: 28px; margin-top: 6px; }
+  .n { font-family: var(--font-display); font-size: var(--fs-title); line-height: 1; color: var(--gold); }
+  .pillar h2 { font-size: var(--fs-heading); margin-top: 6px; }
   .pillar p { margin: 0; color: var(--muted); flex: 1; }
   .pillar .textlink { align-self: flex-start; margin-top: 6px; }
 
-  .cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 8px var(--pad) 28px; }
-  .cta p { font-size: clamp(28px, 3.4vw, 40px); margin: 0; }
+  .cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 var(--pad) var(--sp-6); }
+  .cta p { font-size: var(--fs-title); margin: 0; }
 
   @media (max-width: 900px) { .pillars { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
     .intro { grid-template-columns: 1fr; }
-    .media { min-height: 260px; order: -1; }
+    .intro { min-height: 0; }
+    .media { min-height: 300px; order: -1; }
     .copy { padding-top: 28px; }
     .facts { grid-template-columns: repeat(3, 1fr); }
     .facts div { padding: 0 12px; }
-    .facts dt { font-size: 26px; }
+    .facts dt { font-size: var(--fs-title); }
     .cta { flex-direction: column; align-items: flex-start; }
   }
   @media (prefers-reduced-motion: reduce) { .pillar { transition: none; } .pillar:hover { transform: none; } }

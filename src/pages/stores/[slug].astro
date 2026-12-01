@@ -25,7 +25,8 @@ const productCount = products.filter((p) => storesForProduct(p, brands, stores).
       description={`K-Beauty Zone ${store.city}, ${store.state}: ${counterGroups.map((g) => g.name).join(', ')} inside H Mart at ${store.address.street}. ${hoursSummary(store)}.`}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(storeJsonLd(store))} />
   <main>
-    <section class="top rule-b wrap" data-store={store.slug} data-hours={JSON.stringify({ hours: store.hours, overrides: store.overrides })}>
+    <div class="rule-b">
+    <section class="top wrap" data-store={store.slug} data-hours={JSON.stringify({ hours: store.hours, overrides: store.overrides })}>
       <div class="info">
         <p class="label">{store.state === 'VA' ? 'Virginia' : 'Maryland'} · <span class="kr" lang="ko">매장 안내</span></p>
         <h1>{store.city}</h1>
@@ -49,6 +50,7 @@ const productCount = products.filter((p) => storesForProduct(p, brands, stores).
         ) : <TypeCard store={store} />}
       </div>
     </section>
+    </div>
 
     <section class="brands wrap">
       <h2>Brands at {store.city}</h2>
@@ -70,30 +72,30 @@ const productCount = products.filter((p) => storesForProduct(p, brands, stores).
 </script>
 <style>
   .top { display: grid; grid-template-columns: 1fr 1.1fr; }
-  .info { padding: 36px var(--pad); }
-  h1 { font-size: clamp(48px, 6vw, 72px); margin: 8px 0 10px; }
-  .kr { font-size: 10px; }
+  .info { padding: var(--sp-5) var(--pad); }
+  h1 { font-size: var(--fs-display); margin: 8px 0 10px; }
+  .kr { font-size: var(--fs-label); }
   .where { margin: 0; font-weight: 600; }
   address { font-style: normal; color: var(--muted); margin: 6px 0 0; }
-  .status { margin: 16px 0 0; font-weight: 600; color: var(--muted); font-size: 13px; }
+  .status { margin: 16px 0 0; font-weight: 600; color: var(--muted); font-size: var(--fs-small); }
   [data-open='true'] .status { color: var(--open); }
-  .hours { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
-  .acts { display: flex; gap: 10px; margin-top: 20px; }
-  .counters { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1px solid var(--rule); }
-  .counters li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+  .hours { margin: 2px 0 0; color: var(--muted); font-size: var(--fs-small); }
+  .acts { display: flex; gap: 10px; margin-top: var(--sp-4); }
+  .counters { list-style: none; padding: 0; margin: var(--sp-4) 0 0; border-top: 1px solid var(--rule); }
+  .counters li { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: var(--fs-body); }
   .counters a { color: var(--ink); font-variant-numeric: tabular-nums; }
-  .media { border-left: 1px solid var(--rule); min-height: 360px; display: flex; }
+  .media { border-left: 1px solid var(--rule); min-height: clamp(420px, 66vh, 680px); display: flex; }
   .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: 100%; background: var(--deep); }
   .photos :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .photos :global(img:first-child) { grid-column: 1 / -1; max-height: 460px; }
-  .brands { padding: 32px var(--pad); }
-  .brands h2 { font-size: 30px; margin-bottom: 16px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-  .group h3 { font-size: 20px; }
-  .group p { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+  .brands { padding: var(--sp-5) var(--pad) var(--sp-6); }
+  .brands h2 { font-size: var(--fs-title); margin-bottom: var(--sp-4); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--sp-4) var(--sp-3); }
+  .group h3 { font-size: var(--fs-heading); }
+  .group p { color: var(--muted); font-size: var(--fs-small); margin: 6px 0 0; }
   @media (max-width: 760px) {
     .top { grid-template-columns: 1fr; }
-    .media { order: -1; border-left: 0; min-height: 220px; }
+    .media { order: -1; border-left: 0; min-height: 260px; }
     .photos :global(img:not(:first-child)) { display: none; }
     .photos :global(img:first-child) { max-height: 260px; }
     .acts > * { flex: 1; text-align: center; }

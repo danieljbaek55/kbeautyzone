@@ -3,6 +3,7 @@ import Wordmark from './Wordmark.astro';
 import { url } from '../lib/url';
 import { products, featuredProducts } from '../lib/data';
 const links = [
+  { href: '/', label: 'Home' },
   { href: '/stores/', label: 'Stores' },
   ...(products.length ? [{ href: '/products/', label: 'Products' }] : []),
   { href: '/brands/', label: 'Brands' },
@@ -10,6 +11,7 @@ const links = [
   { href: '/about/', label: 'Our Story' },
 ];
 const here = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? here === url('/') : here.startsWith(url(href)));
 ---
 <header class="site-header rule-b">
   <div class="bar wrap">
@@ -17,22 +19,20 @@ const here = Astro.url.pathname;
     <nav aria-label="Main">
       <ul>
         {links.map((l) => (
-          <li><a href={url(l.href)} aria-current={here.startsWith(url(l.href)) ? 'page' : undefined}>{l.label}</a></li>
+          <li><a href={url(l.href)} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>
         ))}
       </ul>
     </nav>
-    <span class="region">VA · MD</span>
   </div>
 </header>
 <style>
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px var(--pad); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px var(--pad); }
   nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
-  nav a, .region { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  nav a { font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--muted); text-decoration: none; white-space: nowrap; }
   nav a:hover, nav a[aria-current='page'] { color: var(--ink); }
   @media (max-width: 860px) {
     .bar { flex-wrap: wrap; row-gap: 10px; padding-bottom: 12px; }
-    .region { display: none; }
-    nav { width: 100%; overflow-x: auto; }
-    nav ul { gap: 20px; }
+    nav { width: 100%; }
+    nav ul { justify-content: space-between; gap: 8px; }
   }
 </style>

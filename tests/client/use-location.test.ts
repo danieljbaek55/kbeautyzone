@@ -29,7 +29,7 @@ describe('use my location', () => {
     btn().click();
     expect(order()).toEqual(['fairfax', 'centreville', 'ellicott-city', 'frederick']);
     expect(note().hidden).toBe(false);
-    expect(note().textContent).toBe("Couldn't get your location — showing all stores.");
+    expect(note().textContent).toBe("Couldn't get your location, so all stores are shown.");
   });
   it('says "Locating…" while waiting and restores the label after', () => {
     let resolve!: () => void;

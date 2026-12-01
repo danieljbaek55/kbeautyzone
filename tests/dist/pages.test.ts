@@ -51,7 +51,7 @@ describe('call chooser on store pages', () => {
 describe('products page', () => {
   const p = loadPage('/products/');
   it('says to call ahead', () => {
-    expect(text(p.querySelector('main'))).toContain('Selection varies by store — call ahead to check.');
+    expect(text(p.querySelector('main'))).toContain('Selection varies by store, so call ahead to check.');
   });
   it('has category and brand filters', () => {
     expect(p.querySelector('select[name="category"]')).not.toBeNull();
@@ -108,6 +108,9 @@ describe('site-wide guardrails', () => {
       const visibleText = text(loadPage(rel));
       expect(visibleText).not.toMatch(/\$\s?\d/);
       expect(visibleText).not.toMatch(/\b(add to cart|buy now|checkout)\b/i);
+      expect(visibleText, 'no em dashes in site copy').not.toContain('—');
+      const meta = loadPage(rel).querySelectorAll('meta[content]').map((m) => m.getAttribute('content')!).join(' ');
+      expect(meta, 'no em dashes in page descriptions').not.toContain('—');
     });
   }
 });

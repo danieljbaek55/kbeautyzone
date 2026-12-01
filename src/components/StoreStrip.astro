@@ -22,11 +22,11 @@ import { stores } from '../lib/data';
 </script>
 <style>
   .strip-section { border-bottom: 1px solid var(--rule); }
-  .head { display: flex; justify-content: space-between; align-items: baseline; padding: 14px var(--pad) 0; }
-  .head .kr { font-size: 10px; letter-spacing: .3em; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; padding: var(--sp-4) var(--pad) var(--sp-1); }
+  .head .kr { font-size: var(--fs-label); letter-spacing: var(--ls-kr); }
   .locate { background: none; border: 0; border-bottom: 1px solid currentColor; cursor: pointer; color: var(--ink); padding: 0 0 1px; }
-  .note { margin: 8px 0 0; padding: 0 var(--pad); font-size: 12px; color: var(--muted); }
-  .strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .note { margin: 8px 0 0; padding: 0 var(--pad); font-size: var(--fs-small); color: var(--muted); }
+  .strip { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
   .strip > :global(li) { border-right: 1px solid var(--rule); }
   .strip > :global(li:last-child) { border-right: 0; }
   @media (max-width: 760px) {

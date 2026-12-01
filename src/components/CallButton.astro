@@ -29,7 +29,7 @@ const cls = variant === 'button' ? 'btn btn-outline' : 'textlink';
   ul { list-style: none; margin: 0; padding: 8px 0; position: absolute; z-index: 20; min-width: 240px; top: calc(100% + 8px); left: 0;
        background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 10px 30px rgb(43 38 32 / .12); }
   .align-end ul { left: auto; right: 0; }
-  li a { display: flex; justify-content: space-between; gap: 16px; padding: 10px 14px; text-decoration: none; font-size: 13px; }
+  li a { display: flex; justify-content: space-between; gap: 16px; padding: 10px 14px; text-decoration: none; font-size: var(--fs-small); }
   li a:hover { background: var(--ivory); }
   .num { color: var(--muted); font-variant-numeric: tabular-nums; }
 </style>

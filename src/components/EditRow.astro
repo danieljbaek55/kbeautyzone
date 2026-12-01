@@ -14,10 +14,10 @@ const picks = featuredProducts.slice(0, 4);
   </section>
 )}
 <style>
-  .inner { padding: 28px var(--pad) 34px; }
-  .hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
-  h2 { font-size: 32px; }
-  .kr { font-size: 11px; margin-left: 12px; }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .inner { padding: var(--sp-5) var(--pad); }
+  .hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--sp-4); }
+  h2 { font-size: var(--fs-title); }
+  .kr { font-size: var(--fs-label); margin-left: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-3); }
   @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); } }
 </style>
