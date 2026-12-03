@@ -15,5 +15,5 @@ export const text = (el: HTMLElement | null) => (el?.textContent ?? '').replace(
 /** The base path the build was made with ("/" or "/kbeautyzone/"), read from the built home page. */
 export const BASE = (() => {
   const href = loadPage('/').querySelector('link[rel="icon"]')!.getAttribute('href')!;
-  return href.replace(/favicon\.svg$/, '');
+  return href.replace(/[^/]*$/, '');
 })();

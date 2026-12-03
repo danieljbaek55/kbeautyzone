@@ -44,7 +44,7 @@ export function orgJsonLd(stores: Store[] = allStores): Record<string, unknown> 
     name: 'K-Beauty Zone',
     alternateName: NAME_VARIANTS,
     url: `${SITE}/`,
-    logo: `${SITE}/og.png`,
+    logo: `${SITE}/icon-512.png`,
     email: contactEmail,
     description: 'Family-owned Korean beauty counters inside H Mart in Virginia and Maryland.',
     areaServed: ['Virginia', 'Maryland'],

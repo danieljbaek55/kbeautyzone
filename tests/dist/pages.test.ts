@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, loadPage, text } from './helpers';
+import { BASE, DIST, loadPage, text } from './helpers';
 import sources from '../../scripts/products/sources.json';
 import { featuredProducts } from '../../src/lib/data';
 
@@ -208,5 +208,25 @@ describe('search engines', () => {
     const empty = featuredProducts.length === 0;
     expect(sitemap.includes('/edit/')).toBe(!empty);
     expect(edit.querySelector('meta[name="robots"][content="noindex"]') !== null).toBe(empty);
+  });
+});
+
+describe('site icon (what Google shows next to the result)', () => {
+  const { existsSync } = require('node:fs');
+  const { join } = require('node:path');
+  const dist = join(__dirname, '../../dist');
+  const h = loadPage('/');
+  it('ships favicon.ico at the site root, plus 48/192 PNGs and an Apple touch icon', () => {
+    for (const f of ['favicon.ico', 'icon-48.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']) expect(existsSync(join(dist, f)), f).toBe(true);
+    expect(existsSync(join(dist, 'favicon.svg'))).toBe(false);
+  });
+  it('the head points at them with sizes', () => {
+    const icons = h.querySelectorAll('link[rel="icon"]').map((l) => `${l.getAttribute('href')!.replace(BASE, '/')} ${l.getAttribute('sizes')}`);
+    expect(icons).toEqual(['/favicon.ico 48x48', '/icon-48.png 48x48', '/icon-192.png 192x192']);
+    expect(h.querySelector('link[rel="apple-touch-icon"]')!.getAttribute('href')).toBe(`${BASE}apple-touch-icon.png`);
+  });
+  it('business data uses the square logo', () => {
+    const org = h.querySelectorAll('script[type="application/ld+json"]').map((s) => JSON.parse(s.textContent)).find((d) => d['@type'] === 'Organization');
+    expect(org.logo).toBe('https://www.kbeautyzone.com/icon-512.png');
   });
 });
