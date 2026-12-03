@@ -7,7 +7,10 @@ import { stores } from '../../lib/data';
 <Base title="Stores · K-Beauty Zone" description="Four K-Beauty Zone counters inside H Mart: Fairfax and Centreville, VA; Ellicott City and Frederick, MD. Open daily 10 AM – 7:30 PM.">
   <main>
     <PageHead title="Visit us" kr="매장 안내" label="Four counters inside H Mart">
-      <p class="sub">No online orders. Come try products in person. <button class="textlink locate" type="button" data-use-location>Use my location</button></p>
+      <div class="intro">
+        <p class="sub">No online orders. Come try products in person.</p>
+        <button class="btn btn-outline locate" type="button" data-use-location>Use my location</button>
+      </div>
       <p class="note" data-location-note hidden></p>
     </PageHead>
     <ol class="list wrap" data-store-list>
@@ -25,7 +28,10 @@ import { stores } from '../../lib/data';
 <style>
   .list { list-style: none; margin: 0; padding: 0; }
   .list > :global(li) { border-bottom: 1px solid var(--rule); }
-  .locate { background: none; border: 0; border-bottom: 1px solid currentColor; padding: 0; cursor: pointer; color: var(--ink); margin-left: 8px; }
+  .intro { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-3); }
+  .intro .sub { margin: 0; }
+  .locate { flex: none; }
+  .locate:hover { background: var(--ink); color: var(--ivory); }
   .note { font-size: var(--fs-small); color: var(--muted); }
-  @media (max-width: 760px) { .locate { display: block; margin: var(--sp-1) 0 0; } }
+  @media (max-width: 760px) { .intro { flex-direction: column; align-items: flex-start; } }
 </style>

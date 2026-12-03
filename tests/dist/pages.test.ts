@@ -38,8 +38,18 @@ describe('store pages', () => {
     expect(s.querySelectorAll('[data-store-list] > [data-store]').length).toBe(4);
     expect(s.querySelector('[data-use-location]')).not.toBeNull();
   });
-  it('stores index: on phones Use my location sits on its own line, flush with the text', () => {
-    expect(pageCss('stores')).toMatch(/@media\s*\(max-width:\s*760px\)\{\.locate\[data-astro-cid-[a-z0-9]+\]\{display:block;margin:var\(--sp-1\) 0 0\}/);
+  it('stores index: Use my location is its own outlined button, not tucked into the sentence', () => {
+    const s = loadPage('/stores/');
+    const b = s.querySelector('.page-head [data-use-location]')!;
+    expect(b.closest('p')).toBeNull();
+    expect(b.classList.contains('btn')).toBe(true);
+    expect(b.classList.contains('btn-outline')).toBe(true);
+    expect(b.parentNode.classList.contains('intro')).toBe(true);
+  });
+  it('stores index: the button sits at the right on desktop and under the text on phones', () => {
+    const css = pageCss('stores');
+    expect(css).toMatch(/\.intro\[data-astro-cid-[a-z0-9]+\]\{display:flex;align-items:center;justify-content:space-between;/);
+    expect(css).toMatch(/@media\s*\(max-width:\s*760px\)\{\.intro\[data-astro-cid-[a-z0-9]+\]\{flex-direction:column;align-items:flex-start/);
   });
 });
 
@@ -102,6 +112,19 @@ describe('brands, edit, about, 404', () => {
     it('has three cards for the three promises', () => {
       const cards = a.querySelectorAll('main .pillar');
       expect(cards.map((c) => text(c.querySelector('h2')))).toEqual(['Authorized dealer', 'Inside H Mart', 'Local & personal']);
+    });
+    it('ends like the home page story: label, serif line, underlined link (no black button)', () => {
+      const end = a.querySelector('main .cta')!;
+      expect(text(end.querySelector('.label'))).toBe('Visit us');
+      expect(text(end.querySelector('p.lede.serif'))).toMatch(/^Come say hello\./);
+      expect(end.querySelector('a.textlink[href$="stores/"]')).not.toBeNull();
+      expect(end.querySelector('.btn')).toBeNull();
+    });
+    it('a full-width line separates the cards from the ending, like on home', () => {
+      const prev = a.querySelector('main .cta')!.previousElementSibling!;
+      expect(prev.classList.contains('rule-b')).toBe(true);
+      expect(prev.classList.contains('wrap')).toBe(false);
+      expect(prev.querySelector('.pillars')).not.toBeNull();
     });
     it('has the store facts and a way to find a store', () => {
       expect(text(a.querySelector('main .facts'))).toContain('4');

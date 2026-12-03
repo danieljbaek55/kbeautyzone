@@ -47,6 +47,7 @@ const states = [...new Set(stores.map((s) => s.state))].join(' & ');
     </section>
     </div>
 
+    <div class="rule-b">
     <section class="pillars wrap" aria-label="What we stand for">
       {pillars.map((p) => (
         <article class="pillar">
@@ -57,10 +58,12 @@ const states = [...new Set(stores.map((s) => s.state))].join(' & ');
         </article>
       ))}
     </section>
+    </div>
 
     <section class="cta wrap">
-      <p class="serif">Come say hello.</p>
-      <a class="btn" href={url('/stores/')}>Find a store →</a>
+      <p class="label">Visit us</p>
+      <p class="lede serif">Come say hello. Stop by any of our four counters inside H Mart in Virginia and Maryland, and we'll help you find what works for your skin.</p>
+      <a class="textlink" href={url('/stores/')}>Find a store →</a>
     </section>
   </main>
 </Base>
@@ -91,8 +94,9 @@ const states = [...new Set(stores.map((s) => s.state))].join(' & ');
   .pillar p { margin: 0; color: var(--muted); flex: 1; }
   .pillar .textlink { align-self: flex-start; margin-top: 6px; }
 
-  .cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 var(--pad) var(--sp-6); }
-  .cta p { font-size: var(--fs-title); margin: 0; }
+  .cta { padding: var(--sp-6) var(--pad); }
+  .cta > * { max-width: 760px; }
+  .cta .lede { font-size: var(--fs-heading); line-height: 1.4; margin: var(--sp-2) 0 var(--sp-3); }
 
   @media (max-width: 900px) { .pillars { grid-template-columns: 1fr; } }
   @media (max-width: 760px) {
@@ -103,7 +107,6 @@ const states = [...new Set(stores.map((s) => s.state))].join(' & ');
     .facts { grid-template-columns: repeat(3, 1fr); }
     .facts div { padding: 0 12px; }
     .facts dt { font-size: var(--fs-title); }
-    .cta { flex-direction: column; align-items: flex-start; }
   }
   @media (prefers-reduced-motion: reduce) { .pillar { transition: none; } .pillar:hover { transform: none; } }
 </style>

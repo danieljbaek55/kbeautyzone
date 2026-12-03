@@ -105,6 +105,11 @@ describe('seen on Instagram', () => {
     expect(sec.querySelector('.hd a')).toBeNull();
     expect(sec.querySelector('.product')).toBeNull();
   });
+  it('has a short line under the title saying where to try these', () => {
+    const blurb = text(sec.querySelector('.hd p.blurb'));
+    expect(blurb).toMatch(/try them in person/i);
+    expect(blurb.length).toBeLessThan(120);
+  });
   it('does not put Instagram\'s script in the page; it loads when the section is near', () => {
     expect(home.querySelector('script[src*="instagram.com"]')).toBeNull();
   });
